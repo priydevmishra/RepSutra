@@ -58,6 +58,7 @@ const app = createApp({
   userDb: (token) => fakeSupabase(tables, token === 'token-a' ? A : B, (t, r) => failOn(t, r)),
   serviceDb: () => fakeSupabase(tables, A),
   ai: () => null,
+  telegram: () => null,
 });
 
 const call = (method: string, path: string, body?: unknown, token = 'token-a') =>

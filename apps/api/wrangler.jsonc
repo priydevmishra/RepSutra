@@ -5,8 +5,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "send_metrics": false,
-  // Phase 4 enables the 15-minute cron for Telegram reminders and weekly reports.
-  // "triggers": { "crons": ["*/15 * * * *"] },
+  // 15-minute cron: Telegram reminders, weekly reports, Supabase keepalive (§12.3).
+  "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
     "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co",
     "SUPABASE_ANON_KEY": "",
@@ -18,6 +18,8 @@
     "AI_DAILY_LIMIT": "30",
     // Pick a fast, low-cost Grok model name from the xAI console.
     "XAI_MODEL": "",
+    // Bot username without @, e.g. RepSutraBot (used for t.me links).
+    "TG_BOT_USERNAME": "",
   },
   // Secrets (set with `npx wrangler secret put NAME`):
   //   SUPABASE_SERVICE_KEY, SUPABASE_JWT_SECRET (legacy HS256 only), XAI_API_KEY, TG_BOT_TOKEN, TG_WEBHOOK_SECRET

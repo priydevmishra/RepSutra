@@ -1,10 +1,12 @@
-import { CircleUser, Download } from 'lucide-react';
+import { CircleUser, Download, FileText } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { useQuery } from '@tanstack/react-query';
 import { displayKcal } from '@repsutra/shared';
 import { fmtDuration, fmtInt } from '../../lib/format.ts';
-import { useMe, useToday } from '../../lib/queries.ts';
+import { useMe, useReports, useToday } from '../../lib/queries.ts';
+import { reportRange } from '../progress/report.ts';
+import { reportSeen } from '../progress/seen.ts';
 import { checkForUpdate } from '../../lib/update.ts';
 import { BottomNav } from '../../ui/BottomNav.tsx';
 import { Button } from '../../ui/Button.tsx';
@@ -80,6 +82,8 @@ export function TodayScreen() {
             <span className="flex-1">Update available · {update.data.versionName}</span>
           </a>
         )}
+
+        <ReportReady />
 
         {today.isPending ? (
           <Skeleton lines={2} />
@@ -185,5 +189,38 @@ function DayCards(p: {
         date={p.t.date}
       />
     </div>
+  );
+}
+
+/** "Weekly report ready" until the user opens it (§15.3); also one local notification. */
+function ReportReady() {
+  const reports = useReports();
+  const [, navigate] = useLocation();
+  const latest = reports.data?.[0];
+  const unseen = !!latest && latest.weekStart > reportSeen();
+  useEffect(() => {
+    if (!unseen || !latest) return;
+    const k = `repsutra-report-notified-${latest.weekStart}`;
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, '1');
+    void import('../../lib/notifications.ts').then((n) =>
+      n.notifyOnce(
+        'weekly_report',
+        latest.weekStart,
+        'Weekly report ready',
+        reportRange(latest.weekStart),
+      ),
+    );
+  }, [unseen, latest?.weekStart]);
+  if (!unseen || !latest) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => navigate(`/progress/report/${latest.weekStart}`)}
+      className="mb-4 flex min-h-12 w-full items-center gap-2 rounded-[12px] border border-line px-4 text-left text-body"
+    >
+      <FileText size={20} strokeWidth={1.75} className="text-accent" aria-hidden />
+      <span className="flex-1">Weekly report ready · {reportRange(latest.weekStart)}</span>
+    </button>
   );
 }

@@ -29,6 +29,10 @@ const ProgressScreen = lazyNamed(
   () => import('./features/progress/ProgressScreen.tsx'),
   'ProgressScreen',
 );
+const ReportScreen = lazyNamed(
+  () => import('./features/progress/ReportScreen.tsx'),
+  'ReportScreen',
+);
 
 export function AppRoutes() {
   const active = useWorkout((s) => s.active);
@@ -52,6 +56,7 @@ export function AppRoutes() {
         <Route path="/workout/:sessionId" component={WorkoutScreen} />
         <Route path="/food">{() => <FoodScreen />}</Route>
         <Route path="/progress" component={ProgressScreen} />
+        <Route path="/progress/report/:week">{(p) => <ReportScreen weekStart={p.week} />}</Route>
         <Route path="/settings" component={SettingsScreen} />
         <Route>
           <Redirect to="/" />

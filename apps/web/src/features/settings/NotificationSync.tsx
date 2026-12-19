@@ -19,6 +19,7 @@ export function NotificationSync() {
     profile?.sleepTime,
     profile?.gymTime,
     profile?.timezone,
+    profile?.notifyChannel,
     t?.wake,
     totals?.waterMl,
     totals?.kcalIn,
@@ -36,6 +37,7 @@ export function NotificationSync() {
             sleepTime: profile.sleepTime,
             gymTime: profile.gymTime,
             gymDurationMin: profile.gymDurationMin,
+            channel: profile.notifyChannel,
             today:
               t && totals
                 ? {

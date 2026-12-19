@@ -25,6 +25,7 @@ import { Sheet } from '../../ui/Sheet.tsx';
 import { toast } from '../../ui/Toast.tsx';
 import { TopBar } from '../../ui/TopBar.tsx';
 import { ProfileSheet } from './ProfileSheet.tsx';
+import { TelegramSection } from './TelegramSection.tsx';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -62,6 +63,9 @@ export function SettingsScreen() {
     savePrefs(next);
     if (Object.values(next).some(Boolean)) void requestPermission();
     void queryClient.invalidateQueries({ queryKey: ['plan'] });
+    // Telegram users: the server keeps its own copy of the toggles.
+    if (p && p.notifyChannel !== 'local')
+      void api('/me/reminders', { method: 'PUT', body: next }).catch(() => {});
   };
 
   return (
@@ -134,9 +138,10 @@ export function SettingsScreen() {
               />
             </label>
           ))}
-          <p className="py-2 text-caption text-muted">
-            Meal, water, bedtime and summary reminders arrive in the next update.
-          </p>
+        </Section>
+
+        <Section title="Telegram">
+          {p && <TelegramSection channel={p.notifyChannel} prefs={prefs} />}
         </Section>
 
         <Section title="Appearance">

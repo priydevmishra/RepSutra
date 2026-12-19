@@ -11,10 +11,13 @@ type Filter = (r: Row) => boolean;
  */
 export function fakeSupabase(
   tables: Record<string, Row[]>,
-  userId: string,
+  /** null = service role (sees every row). */
+  userId: string | null,
   failOn: (table: string, rows: Row[]) => string | null = () => null,
+  rpcs: Record<string, (args: Row) => unknown> = {},
 ) {
   const visible = (table: string, r: Row) => {
+    if (userId === null) return true;
     if (table === 'exercises') return r.user_id == null || r.user_id === userId;
     if ('user_id' in r) return r.user_id === userId;
     return true;
@@ -30,6 +33,7 @@ export function fakeSupabase(
     let limit: number | null = null;
     let single: 'one' | 'maybe' | null = null;
     let ignoreDuplicates = false;
+    let conflictCols = ['id'];
 
     const exec = () => {
       const store = tables[table]!;
@@ -38,8 +42,10 @@ export function fakeSupabase(
         if (err) return { data: null, error: { message: err } };
         const out: Row[] = [];
         for (const p of payload) {
-          const row = { id: p.id ?? crypto.randomUUID(), ...p };
-          const idx = store.findIndex((r) => r.id === row.id);
+          const idx = store.findIndex((r) =>
+            conflictCols.every((c) => p[c] !== undefined && r[c] === p[c]),
+          );
+          const row = { id: p.id ?? store[idx]?.id ?? crypto.randomUUID(), ...p };
           if (idx >= 0 && mode === 'insert')
             return { data: null, error: { message: 'duplicate key' } };
           if (idx >= 0) {
@@ -83,10 +89,11 @@ export function fakeSupabase(
     const b: any = {
       select: () => b,
       insert: (r: Row | Row[]) => ((mode = 'insert'), (payload = Array.isArray(r) ? r : [r]), b),
-      upsert: (r: Row | Row[], o?: { ignoreDuplicates?: boolean }) => (
+      upsert: (r: Row | Row[], o?: { ignoreDuplicates?: boolean; onConflict?: string }) => (
         (mode = 'upsert'),
         (payload = Array.isArray(r) ? r : [r]),
         (ignoreDuplicates = !!o?.ignoreDuplicates),
+        (conflictCols = (o?.onConflict ?? 'id').split(',').map((x) => x.trim())),
         b
       ),
       update: (p: Row) => ((mode = 'update'), (patch = p), b),
@@ -111,5 +118,11 @@ export function fakeSupabase(
     };
     return b;
   }
-  return { from } as unknown as SupabaseClient;
+  const rpc = (name: string, args: Row) => {
+    const fn = rpcs[name];
+    return Promise.resolve(
+      fn ? { data: fn(args), error: null } : { data: null, error: { message: `no rpc ${name}` } },
+    );
+  };
+  return { from, rpc } as unknown as SupabaseClient;
 }

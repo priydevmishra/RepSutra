@@ -210,3 +210,41 @@ export const useBody = () =>
         `/body-metrics?from=${new Date(Date.now() - 90 * 86_400_000).toISOString()}`,
       ),
   });
+
+// ── Phase 4: training, reports, Telegram ──
+
+export interface Training {
+  volume: { muscle: string; thisWeek: number; lastWeek: number }[];
+  workoutsPerWeek: { weekStart: string; count: number }[];
+  prs: { exerciseId: string; name: string; weightKg: number; reps: number; date: string }[];
+}
+export const useTraining = () =>
+  useQuery({
+    queryKey: ['training'],
+    queryFn: () => cachedFetch<Training>('training', '/training?weeks=8'),
+  });
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export interface WeeklyReport {
+  weekStart: string;
+  stats: Record<string, any>;
+  aiSummary: { wins: string[]; focus: string[] } | null;
+  createdAt: string;
+}
+export const useReports = () =>
+  useQuery({
+    queryKey: ['reports'],
+    queryFn: () => cachedFetch<WeeklyReport[]>('reports', '/reports'),
+  });
+
+export interface TelegramStatus {
+  available: boolean;
+  linked: boolean;
+  mutedUntil: string | null;
+}
+export const useTelegram = (enabled = true) =>
+  useQuery({
+    queryKey: ['telegram'],
+    queryFn: () => api<TelegramStatus>('/telegram'),
+    enabled,
+  });

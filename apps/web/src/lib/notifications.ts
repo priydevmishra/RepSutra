@@ -251,7 +251,7 @@ async function ensureActions(onSleepNow: () => void) {
 
 /** Cancel pending app notifications (except a running rest timer) and schedule the next 7 days. */
 export async function rescheduleAll(
-  input: ReminderInput & { onSleepNow?: () => void },
+  input: ReminderInput & { onSleepNow?: () => void; channel?: 'local' | 'telegram' | 'both' },
 ): Promise<number> {
   if (!isNative()) return 0;
   const ln = await plugin();
@@ -264,7 +264,8 @@ export async function rescheduleAll(
     .filter((n) => String(n.id) !== rest)
     .map((n) => ({ id: n.id }));
   if (cancel.length) await ln.cancel({ notifications: cancel });
-  const list = planReminders({ ...input, prefs: loadPrefs() });
+  // Telegram-only users get their reminders from the server instead (§14).
+  const list = input.channel === 'telegram' ? [] : planReminders({ ...input, prefs: loadPrefs() });
   if (list.length) {
     await ln.schedule({
       notifications: list.map((n) => ({
@@ -299,5 +300,24 @@ export async function cancelRestEnd(sessionId: string): Promise<void> {
   const ln = await plugin();
   await ln
     .cancel({ notifications: [{ id: notificationId(REST_TYPE, sessionId) }] })
+    .catch(() => {});
+}
+
+/** One immediate local notification (e.g. "weekly report ready" on app open). */
+export async function notifyOnce(type: string, key: string, title: string, body: string) {
+  if (!isNative()) return;
+  const ln = await plugin();
+  if ((await ln.checkPermissions()).display !== 'granted') return;
+  await ln
+    .schedule({
+      notifications: [
+        {
+          id: notificationId(type, key),
+          title,
+          body,
+          schedule: { at: new Date(Date.now() + 1000) },
+        },
+      ],
+    })
     .catch(() => {});
 }

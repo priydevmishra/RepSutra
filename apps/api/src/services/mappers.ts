@@ -30,6 +30,8 @@ export const toProfile = (r: Row): Profile & { onboarded: boolean } => ({
   sleepTargetHours: Number(r.sleep_target_hours ?? 8),
   kcalOverride: r.kcal_override ?? null,
   notifyChannel: r.notify_channel ?? 'local',
+  reportDay: r.report_day ?? 7,
+  reportTime: hhmm(r.report_time) ?? '21:00',
   onboarded: !!r.onboarded_at,
 });
 
@@ -48,6 +50,9 @@ const PROFILE_COLUMNS: Record<string, string> = {
   gymDurationMin: 'gym_duration_min',
   sleepTargetHours: 'sleep_target_hours',
   kcalOverride: 'kcal_override',
+  notifyChannel: 'notify_channel',
+  reportDay: 'report_day',
+  reportTime: 'report_time',
 };
 
 export function fromProfileUpdate(u: Row): Row {

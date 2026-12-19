@@ -22,7 +22,7 @@ supabase        migration + generated seed
 ## Setup
 
 1. `pnpm install`
-2. **Supabase** (region Mumbai): enable Email OTP, set the email template to show `{{ .Token }}`. Run `supabase/migrations/0001_init.sql` then `supabase/seed.sql` in the SQL editor (or `supabase db push`).
+2. **Supabase** (region Mumbai): enable Email OTP, set the email template to show `{{ .Token }}`. Run the files in `supabase/migrations/` in order, then `supabase/seed.sql` in the SQL editor (or `supabase db push`).
 3. **Web env:** copy `apps/web/.env.example` to `apps/web/.env.local` and fill it in.
 4. **API:** in `apps/api/wrangler.jsonc` set `SUPABASE_URL` and `SUPABASE_ANON_KEY`, then:
    ```
@@ -32,6 +32,19 @@ supabase        migration + generated seed
    npx wrangler deploy
    ```
    Point `VITE_API_URL` at the deployed Worker URL (or `https://api.repsutra.com` once the domain is set up).
+5. **AI (optional):** `npx wrangler secret put XAI_API_KEY` and set `XAI_MODEL` in `wrangler.jsonc`.
+6. **Telegram (optional):** create a bot with @BotFather, then:
+   ```
+   npx wrangler secret put TG_BOT_TOKEN
+   npx wrangler secret put TG_WEBHOOK_SECRET      # any long random string
+   ```
+   Set `TG_BOT_USERNAME` (without @) in `wrangler.jsonc` vars, deploy, and register the webhook once:
+   ```
+   curl "https://api.telegram.org/bot<TOKEN>/setWebhook" \
+     -d url=https://api.repsutra.com/v1/telegram/webhook \
+     -d secret_token=<TG_WEBHOOK_SECRET>
+   ```
+   The 15-minute cron (reminders, weekly reports, keepalive) is enabled in `wrangler.jsonc`.
 
 ## Checks
 

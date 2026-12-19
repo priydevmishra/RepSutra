@@ -17,6 +17,7 @@ const app = createApp({
   userDb: () => fakeSupabase(tables, A),
   serviceDb: () => fakeSupabase(tables, A),
   ai: () => null,
+  telegram: () => null,
 });
 const call = async (method: string, path: string, body?: unknown) => {
   const r = await app.request(

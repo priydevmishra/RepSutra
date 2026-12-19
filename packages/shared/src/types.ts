@@ -82,6 +82,9 @@ export interface Profile {
   sleepTargetHours: number;
   kcalOverride: number | null;
   notifyChannel: 'local' | 'telegram' | 'both';
+  /** ISO weekday (7 = Sunday) and local time when the weekly report is built. */
+  reportDay: number;
+  reportTime: string;
 }
 
 export interface SetLog {

@@ -33,4 +33,5 @@ export interface Deps {
   /** Service-role client: AI cache, cron, Telegram webhook, reports only. */
   serviceDb(env: Env): SupabaseClient;
   ai(env: Env): import('./services/ai.ts').AiService | null;
+  telegram(env: Env): import('./services/telegram.ts').TelegramApi | null;
 }

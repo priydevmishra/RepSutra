@@ -24,6 +24,7 @@ const app = createApp({
   userDb: () => fakeSupabase(tables, A),
   serviceDb: () => fakeSupabase(tables, A),
   ai: () => createAiService({ chat }),
+  telegram: () => null,
 });
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const post = async (path: string, body: unknown): Promise<{ status: number; json: any }> => {
@@ -49,6 +50,10 @@ const item = (food: string, kcal: number) => ({
   fat_g: 3,
 });
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+// Meal planning skips today's past slots, so plan for tomorrow to be time-of-day independent.
+const tomorrow = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(
+  new Date(Date.now() + 86_400_000),
+);
 
 beforeEach(() => {
   chat.mockClear();
@@ -134,7 +139,7 @@ describe('meal plan + over budget', () => {
       meals: [{ slot: 'dinner', time: '21:00', items: [item('paneer', 300)], total_kcal: 300 }],
     });
     replies = [off, off];
-    const r = await post('/ai/meal-plan', { date: today });
+    const r = await post('/ai/meal-plan', { date: tomorrow });
     expect(r.status).toBe(200);
     const total = r.json.meals.reduce(
       (a: number, m: { total_kcal: number }) => a + m.total_kcal,
