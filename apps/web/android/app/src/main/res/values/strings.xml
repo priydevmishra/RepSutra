@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <!-- Shown by Health Connect when the user taps "Privacy policy". -->
+    <string name="health_connect_privacy_policy_url">https://repsutra.com/privacy</string>
     <string name="app_name">RepSutra</string>
     <string name="title_activity_main">RepSutra</string>
     <string name="package_name">com.repsutra.app</string>

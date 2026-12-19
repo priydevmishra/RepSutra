@@ -16,6 +16,7 @@ import { Skeleton } from '../../ui/Skeleton.tsx';
 import { toast } from '../../ui/Toast.tsx';
 import { TopBar } from '../../ui/TopBar.tsx';
 import { CustomExerciseSheet } from './CustomExerciseSheet.tsx';
+import { ShareSplitSheet } from './ShareSplitSheet.tsx';
 
 export function PlanScreen() {
   const [, navigate] = useLocation();
@@ -26,6 +27,7 @@ export function PlanScreen() {
   const [menu, setMenu] = useState(false);
   const [starter, setStarter] = useState(false);
   const [custom, setCustom] = useState(false);
+  const [sharing, setSharing] = useState<'share' | 'import' | null>(null);
 
   const switchGym = useMutation({
     mutationFn: (g: Gym) =>
@@ -110,6 +112,20 @@ export function PlanScreen() {
           chevron
           onClick={() => (setMenu(false), setStarter(true))}
         />
+        {gym && (
+          <>
+            <ListRow
+              title="Share split"
+              chevron
+              onClick={() => (setMenu(false), setSharing('share'))}
+            />
+            <ListRow
+              title="Import split"
+              chevron
+              onClick={() => (setMenu(false), setSharing('import'))}
+            />
+          </>
+        )}
         <ListRow
           title="Create custom exercise"
           chevron
@@ -138,6 +154,15 @@ export function PlanScreen() {
       </Sheet>
 
       <CustomExerciseSheet open={custom} onClose={() => setCustom(false)} />
+      {gym && (
+        <ShareSplitSheet
+          open={!!sharing}
+          mode={sharing ?? 'share'}
+          gymId={gym.id}
+          gymName={gym.name}
+          onClose={() => setSharing(null)}
+        />
+      )}
     </>
   );
 }

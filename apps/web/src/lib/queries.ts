@@ -114,6 +114,8 @@ export interface Today {
   totals: Totals;
   sleep: SleepState;
   wake: string;
+  /** Today's steps from Health Connect; null when not connected. */
+  steps?: number | null;
 }
 
 export const keys = {

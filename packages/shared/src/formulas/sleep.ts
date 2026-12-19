@@ -60,3 +60,28 @@ export function sleepMetrics(logs: { start: Date; end: Date }[], tz?: string): S
     nightsUnder7: hours.filter((h) => h < 7).length,
   };
 }
+
+/**
+ * Health Connect gives sleep as sessions or stage segments. Merge non-awake segments that are
+ * less than `gapMin` apart into nights, and keep nights of at least `minHours`.
+ */
+export function mergeSleepSamples(
+  samples: readonly { start: string; end: string; state?: string }[],
+  gapMin = 60,
+  minHours = 2,
+): { start: string; end: string }[] {
+  const asleep = samples
+    .filter((s) => s.state !== 'awake' && s.state !== 'outOfBed' && s.state !== 'inBed')
+    .map((s) => ({ start: Date.parse(s.start), end: Date.parse(s.end) }))
+    .filter((s) => Number.isFinite(s.start) && Number.isFinite(s.end) && s.end > s.start)
+    .sort((a, b) => a.start - b.start);
+  const nights: { start: number; end: number }[] = [];
+  for (const s of asleep) {
+    const last = nights.at(-1);
+    if (last && s.start - last.end <= gapMin * 60_000) last.end = Math.max(last.end, s.end);
+    else nights.push({ ...s });
+  }
+  return nights
+    .filter((n) => n.end - n.start >= minHours * 3_600_000)
+    .map((n) => ({ start: new Date(n.start).toISOString(), end: new Date(n.end).toISOString() }));
+}

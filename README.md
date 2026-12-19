@@ -74,6 +74,23 @@ Copy `android/keystore.properties.example` to `android/keystore.properties` and 
 
 To rename the app, change `APP_NAME` / `APP_ID` in `packages/shared/src/app.ts`, `apps/web/capacitor.config.ts` and `applicationId` in `android/app/build.gradle` **before the first APK is shared**.
 
+## Play Store build
+
+From `apps/web` (Linux/macOS: `./gradlew`):
+
+```powershell
+pnpm android
+cd android
+.\gradlew.bat bundleRelease
+# AAB: android\app\build\outputs\bundle\release\app-release.aab
+```
+
+Upload the `.aab` in Play Console (use Play App Signing; keep the upload keystore backed up). Before the first upload:
+
+- Host `apps/web/public/privacy.html` at `https://repsutra.com/privacy` (it ships with the web build) and use that URL in the store listing. The same URL is set in `android/app/src/main/res/values/strings.xml` for Health Connect.
+- Health Connect: Play requires a declaration for health permissions. The app requests only `READ_SLEEP` and `READ_STEPS`; every other permission the plugin declares is removed in `AndroidManifest.xml`.
+- Data safety form: email (account), health and fitness data (sleep, steps, workouts, food), not shared with third parties except AI text sent to xAI for estimates.
+
 ## Distribution
 
 Attach the APK to a GitHub Release on the owner's repo. Google's developer verification for sideloaded apps expands globally in 2027: register the package name in the Android Developer Console (limited-distribution account, up to 20 devices) before then.

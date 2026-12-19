@@ -5,6 +5,7 @@ import { TodayScreen } from './features/today/TodayScreen.tsx';
 import { useWorkout } from './features/workout/store.ts';
 import { Skeleton } from './ui/Skeleton.tsx';
 import { NotificationSync } from './features/settings/NotificationSync.tsx';
+import { HealthSync } from './features/settings/HealthSync.tsx';
 
 const PlanScreen = lazyNamed(() => import('./features/plan/PlanScreen.tsx'), 'PlanScreen');
 const DayEditor = lazyNamed(() => import('./features/plan/DayEditor.tsx'), 'DayEditor');
@@ -47,6 +48,7 @@ export function AppRoutes() {
   return (
     <Suspense fallback={<Skeleton className="p-4" />}>
       <NotificationSync />
+      <HealthSync />
       <Switch>
         <Route path="/" component={TodayScreen} />
         <Route path="/plan" component={PlanScreen} />

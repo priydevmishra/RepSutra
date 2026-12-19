@@ -26,7 +26,7 @@ export const todayRoutes = new Hono<AppEnv>().get('/', async (c) => {
   const exercises = ids.size ? (await loadExercises(db)).filter((e) => ids.has(e.id)) : [];
 
   const since = new Date(Date.now() - 36 * 3_600_000).toISOString();
-  const [sessionRows, totals, sleep] = await Promise.all([
+  const [sessionRows, totals, sleep, stepsRow] = await Promise.all([
     db
       .from('workout_sessions')
       .select('*')
@@ -35,6 +35,12 @@ export const todayRoutes = new Hono<AppEnv>().get('/', async (c) => {
       .order('started_at', { ascending: false }),
     dayTotals(db, userId, profile.timezone, date),
     sleepState(db, userId, profile.timezone, date),
+    db
+      .from('daily_steps')
+      .select('steps')
+      .eq('user_id', userId)
+      .eq('local_date', date)
+      .maybeSingle(),
   ]);
   const sessions = (check(sessionRows) ?? []).map(toSession);
 
@@ -58,5 +64,7 @@ export const todayRoutes = new Hono<AppEnv>().get('/', async (c) => {
     targets: computeTargets(profile, weightKg, gymDay),
     totals,
     sleep,
+    /** From Health Connect when connected; null otherwise. */
+    steps: (check(stepsRow) as { steps: number } | null)?.steps ?? null,
   });
 });

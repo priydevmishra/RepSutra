@@ -4,6 +4,7 @@ import { useLocation } from 'wouter';
 import { useMutation } from '@tanstack/react-query';
 import { APP_NAME } from '@repsutra/shared';
 import { api } from '../../lib/api.ts';
+import { isNative } from '../../lib/native.ts';
 import { APP_VERSION, APP_VERSION_CODE } from '../../lib/env.ts';
 import { fmtClock, fmtInt } from '../../lib/format.ts';
 import {
@@ -26,6 +27,7 @@ import { toast } from '../../ui/Toast.tsx';
 import { TopBar } from '../../ui/TopBar.tsx';
 import { ProfileSheet } from './ProfileSheet.tsx';
 import { TelegramSection } from './TelegramSection.tsx';
+import { DataRows, HealthRows } from './DataSection.tsx';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -144,6 +146,12 @@ export function SettingsScreen() {
           {p && <TelegramSection channel={p.notifyChannel} prefs={prefs} />}
         </Section>
 
+        {p && isNative() && (
+          <Section title="Health Connect">
+            <HealthRows tz={p.timezone} />
+          </Section>
+        )}
+
         <Section title="Appearance">
           <div className="py-3">
             <SegmentedControl
@@ -178,6 +186,10 @@ export function SettingsScreen() {
               </div>
             </div>
           )}
+        </Section>
+
+        <Section title="Your data">
+          <DataRows />
         </Section>
 
         <Section title="App">

@@ -86,3 +86,15 @@ Choices made where the spec was silent or where a spec item had to change. Newes
 - "Report ready": a card on Today until the report is opened, plus one immediate local notification per report on the next app open. Telegram users also get a short message from the cron.
 - Progress › Training: `GET /training` returns weekly volume per primary muscle (this vs last week), workouts per week (8 weeks) and PRs set inside the window, computed by the pure `trainingSummary`.
 - The meal-plan API test now plans for tomorrow: today's past slots are skipped by design, so the old test failed when run late in the evening.
+
+## Phase 5
+
+- Health Connect uses `@capgo/capacitor-health` 9.x (MPL-2.0, used unmodified), the maintained community plugin whose major version tracks Capacitor 9 (the older `capacitor-health-connect` stops at Capacitor 5). Dependency outside §3.2 because the spec asks for a community plugin; it is imported lazily and only on Android.
+- The plugin's manifest declares read/write permissions for ~25 health types; the app manifest removes all but `READ_SLEEP` and `READ_STEPS` (`tools:node="remove"`), so the Play health declaration and the permission sheet stay minimal. Nothing is written to Health Connect.
+- Sleep comes as stage segments; `mergeSleepSamples` (shared, tested) joins non-awake segments less than 60 min apart and drops naps under 2 h. `POST /health/import` keeps one log per wake-up day and never overwrites a manual log (button, notification, Telegram, prompt). Steps go to a new `daily_steps` table (migration 0004, RLS own rows), one row per local day; Today shows "Steps today" when present. Steps are not added to calories burned.
+- Sync runs on app open/resume at most every 30 min and from Settings › Health Connect › Sync now (last 7 days).
+- Split sharing: `POST /splits/share` stores the week's structure (exercise ids, sets, reps, rest, timed flag; no weights) under a 6-character code; insert runs as the user (RLS `owner_id`). `POST /splits/import` reads the code with the service role (the table has no select policy, so codes cannot be listed), validates the payload, and maps each day with `remapToGym`: unavailable exercises are swapped and keep `swapped_from` (the editor shows "swapped"); ones with no alternative are dropped and counted.
+- `GET /me/export` reads every user table as the user (RLS) into one JSON file. In the Android WebView, which cannot download blobs or share files without extra plugins, the JSON is copied to the clipboard instead; browsers download it or use the share sheet.
+- `DELETE /me` deletes the auth user with the service role; every table cascades from `auth.users`. The app then clears its local database and storage and signs out. The confirm sheet has no artificial delay.
+- `public/privacy.html` is a plain privacy page for the store listing and Health Connect rationale.
+- Real Blender models and a fuller equipment catalog are asset work for the owner (pipeline in `assets-pipeline/`). The 3D exercise animation seam is `ExerciseDemo({ exerciseId, … })`, unchanged.

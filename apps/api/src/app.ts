@@ -18,6 +18,8 @@ import { aiRoutes } from './routes/ai.ts';
 import { reportRoutes } from './routes/reports.ts';
 import { telegramUserRoutes, telegramWebhook } from './routes/telegram.ts';
 import { trainingRoutes } from './routes/training.ts';
+import { splitRoutes } from './routes/splits.ts';
+import { healthRoutes } from './routes/health.ts';
 import {
   bodyRoutes,
   favouriteRoutes,
@@ -46,6 +48,8 @@ export function userRoutes(deps: Deps) {
   r.route('/reports', reportRoutes(deps));
   r.route('/training', trainingRoutes);
   r.route('/telegram', telegramUserRoutes(deps));
+  r.route('/splits', splitRoutes(deps));
+  r.route('/health', healthRoutes);
   return r;
 }
 

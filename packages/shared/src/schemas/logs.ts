@@ -61,3 +61,24 @@ export const AiTextInput = v.object({
   text: v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(AI_TEXT_MAX)),
 });
 export const DateInput = v.object({ date: v.pipe(v.string(), v.isoDate()) });
+
+/** Health Connect import: merged sleep sessions and daily step totals (Phase 5). */
+export const HealthImport = v.object({
+  sleep: v.optional(
+    v.pipe(v.array(v.object({ start: IsoDateTime, end: IsoDateTime })), v.maxLength(60)),
+    [],
+  ),
+  steps: v.optional(
+    v.pipe(
+      v.array(
+        v.object({
+          date: v.pipe(v.string(), v.isoDate()),
+          steps: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(200000)),
+        }),
+      ),
+      v.maxLength(60),
+    ),
+    [],
+  ),
+});
+export type HealthImport = v.InferOutput<typeof HealthImport>;

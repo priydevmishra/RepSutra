@@ -188,6 +188,12 @@ function DayCards(p: {
         usualSleep={p.usualSleep}
         date={p.t.date}
       />
+      {p.t.steps != null && (
+        <Card className="flex items-center justify-between">
+          <span className="text-body">Steps today</span>
+          <span className="num text-title font-semibold">{fmtInt(p.t.steps)}</span>
+        </Card>
+      )}
     </div>
   );
 }

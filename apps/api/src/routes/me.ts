@@ -57,6 +57,38 @@ export const meRoutes = (deps: Deps) =>
       );
       return c.json({ count });
     })
+    .get('/export', async (c) => {
+      // Everything the user owns, read as the user (RLS), as one JSON file.
+      const { db, userId } = c.var;
+      const tables = [
+        'profiles',
+        'body_metrics',
+        'gyms',
+        'gym_equipment',
+        'workout_templates',
+        'template_exercises',
+        'workout_sessions',
+        'set_logs',
+        'meal_logs',
+        'food_favourites',
+        'water_logs',
+        'sleep_logs',
+        'daily_steps',
+        'weekly_reports',
+      ];
+      const out: Record<string, unknown> = { exportedAt: new Date().toISOString(), userId };
+      for (const t of tables) out[t] = check(await db.from(t).select('*')) ?? [];
+      out.custom_exercises =
+        check(await db.from('exercises').select('*').eq('user_id', userId)) ?? [];
+      c.header('Content-Disposition', 'attachment; filename="repsutra-export.json"');
+      return c.json(out);
+    })
+    .delete('/', async (c) => {
+      // Deleting the auth user cascades to every table (all FKs are `on delete cascade`).
+      const { error } = await deps.serviceDb(c.env).auth.admin.deleteUser(c.var.userId);
+      if (error) throw new Error(error.message);
+      return c.body(null, 204);
+    })
     .get('/targets', async (c) => {
       const me = await loadMe(c);
       return c.json(me.targets);
