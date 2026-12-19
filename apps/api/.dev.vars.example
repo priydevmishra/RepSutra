@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `pnpm --filter @repsutra/api dev` (gitignored). Production uses `wrangler secret put`.
+SUPABASE_SERVICE_KEY=
+# Only if your Supabase project still signs tokens with the legacy HS256 secret:
+SUPABASE_JWT_SECRET=

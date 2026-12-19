@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+supabase/seed.sql
+apps/web/android
+dist
+apps/web/android
+**/.wrangler

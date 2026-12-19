@@ -1,0 +1,51 @@
+[
+  {
+    "id": "bro",
+    "name": "Bro split",
+    "days": [
+      ["chest", "triceps"],
+      ["back", "biceps"],
+      ["legs", "calves"],
+      ["shoulders", "core"],
+      ["chest", "back"],
+      ["biceps", "triceps", "cardio"],
+      []
+    ]
+  },
+  {
+    "id": "ppl",
+    "name": "Push / pull / legs",
+    "days": [
+      ["chest", "shoulders", "triceps"],
+      ["back", "biceps"],
+      ["legs", "core"],
+      ["chest", "shoulders", "triceps"],
+      ["back", "biceps"],
+      ["legs", "core"],
+      []
+    ]
+  },
+  {
+    "id": "upper_lower",
+    "name": "Upper / lower",
+    "days": [
+      ["chest", "back", "shoulders", "biceps", "triceps"],
+      ["legs", "core"],
+      [],
+      ["chest", "back", "shoulders", "biceps", "triceps"],
+      ["legs", "core"],
+      ["cardio"],
+      []
+    ]
+  },
+  {
+    "id": "full_body_3",
+    "name": "Full body × 3",
+    "days": [["full body"], [], ["full body"], [], ["full body"], ["cardio"], []]
+  },
+  {
+    "id": "blank",
+    "name": "Blank",
+    "days": [[], [], [], [], [], [], []]
+  }
+]

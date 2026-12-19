@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Initial JS (entry chunk)",
+    "path": "dist/assets/index-*.js",
+    "limit": "120 KB",
+    "gzip": true,
+    "running": false
+  },
+  {
+    "name": "3D viewer chunk (three)",
+    "path": "dist/assets/Equipment3D-*.js",
+    "limit": "220 KB",
+    "gzip": true,
+    "running": false
+  },
+  {
+    "name": "Total CSS",
+    "path": "dist/assets/*.css",
+    "limit": "15 KB",
+    "gzip": true,
+    "running": false
+  }
+]

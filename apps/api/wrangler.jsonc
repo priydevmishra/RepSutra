@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "repsutra-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  // Phase 4 enables the 15-minute cron for Telegram reminders and weekly reports.
+  // "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co",
+    "SUPABASE_ANON_KEY": "",
+    "ALLOWED_ORIGINS": "https://repsutra.com,https://localhost,capacitor://localhost,http://localhost:5173",
+    "LATEST_VERSION_CODE": "1",
+    "LATEST_VERSION_NAME": "0.1.0",
+    "LATEST_APK_URL": "",
+    "LATEST_NOTES": "",
+    "AI_DAILY_LIMIT": "30",
+  },
+  // Secrets (set with `npx wrangler secret put NAME`):
+  //   SUPABASE_SERVICE_KEY, SUPABASE_JWT_SECRET (legacy HS256 only), XAI_API_KEY, TG_BOT_TOKEN, TG_WEBHOOK_SECRET
+}

@@ -1,0 +1,925 @@
+[
+  {
+    "id": "barbell_bench_press",
+    "name": "Barbell bench press",
+    "kind": "compound",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": ["barbell", "flat_bench"],
+    "met": 5,
+    "priority": 10,
+    "media_frames": [],
+    "instructions": [
+      "Lie on the bench with eyes under the bar and feet flat.",
+      "Grip slightly wider than shoulders and unrack with straight arms.",
+      "Lower the bar to mid-chest with elbows at about 45 degrees.",
+      "Press up until arms are straight.",
+      "Use a spotter or safety pins for heavy sets."
+    ]
+  },
+  {
+    "id": "incline_db_press",
+    "name": "Incline dumbbell press",
+    "kind": "compound",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": ["dumbbells", "adjustable_bench"],
+    "met": 5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Set the bench to about 30 degrees.",
+      "Sit back with a dumbbell at each shoulder, palms forward.",
+      "Press up until the dumbbells nearly meet above your chest.",
+      "Lower slowly to chest level.",
+      "Keep your shoulder blades pinned to the bench."
+    ]
+  },
+  {
+    "id": "machine_chest_press",
+    "name": "Machine chest press",
+    "kind": "compound",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": ["chest_press_machine"],
+    "met": 4,
+    "priority": 25,
+    "media_frames": [],
+    "instructions": [
+      "Adjust the seat so handles line up with mid-chest.",
+      "Grip the handles and keep your back on the pad.",
+      "Press forward until arms are nearly straight.",
+      "Return slowly without letting the stack touch.",
+      "Do not lock your elbows hard at the top."
+    ]
+  },
+  {
+    "id": "smith_incline_press",
+    "name": "Smith incline press",
+    "kind": "compound",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": ["smith_machine", "adjustable_bench"],
+    "met": 5,
+    "priority": 30,
+    "media_frames": [],
+    "instructions": [
+      "Place an incline bench under the Smith bar.",
+      "Unhook the bar with a grip slightly wider than shoulders.",
+      "Lower the bar to your upper chest.",
+      "Press back up to straight arms.",
+      "Set the safety stops just above your chest."
+    ]
+  },
+  {
+    "id": "push_up",
+    "name": "Push-up",
+    "kind": "compound",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": [],
+    "met": 3.8,
+    "priority": 40,
+    "media_frames": [],
+    "instructions": [
+      "Place hands slightly wider than shoulders.",
+      "Brace your core so your body forms a straight line.",
+      "Lower your chest to just above the floor.",
+      "Push back up to straight arms.",
+      "Drop to your knees if your hips start to sag."
+    ]
+  },
+  {
+    "id": "db_fly",
+    "name": "Dumbbell fly",
+    "kind": "isolation",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": ["dumbbells", "flat_bench"],
+    "met": 3.5,
+    "priority": 50,
+    "media_frames": [],
+    "instructions": [
+      "Lie on the bench holding dumbbells above your chest.",
+      "Keep a slight bend in your elbows.",
+      "Open your arms in a wide arc until you feel a stretch.",
+      "Bring the dumbbells back together over your chest.",
+      "Use a light weight and stop before shoulder discomfort."
+    ]
+  },
+  {
+    "id": "pec_deck_fly",
+    "name": "Pec deck fly",
+    "kind": "isolation",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": ["pec_deck"],
+    "met": 3.5,
+    "priority": 45,
+    "media_frames": [],
+    "instructions": [
+      "Adjust the seat so handles are at chest height.",
+      "Sit tall with your back against the pad.",
+      "Bring the handles together in front of your chest.",
+      "Return slowly until you feel a light stretch.",
+      "Keep your shoulders down and back."
+    ]
+  },
+  {
+    "id": "cable_crossover_fly",
+    "name": "Cable crossover",
+    "kind": "isolation",
+    "primary_muscles": ["chest"],
+    "secondary_muscles": ["triceps", "shoulders"],
+    "equipment": ["cable_crossover"],
+    "met": 3.5,
+    "priority": 50,
+    "media_frames": [],
+    "instructions": [
+      "Set both pulleys high and take a handle in each hand.",
+      "Step forward into a split stance with a slight lean.",
+      "Bring your hands together in front of your lower chest.",
+      "Return slowly with a soft bend in the elbows.",
+      "Keep the movement controlled, never jerk the cables."
+    ]
+  },
+  {
+    "id": "deadlift",
+    "name": "Deadlift",
+    "kind": "compound",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["barbell"],
+    "met": 6,
+    "priority": 15,
+    "media_frames": [],
+    "instructions": [
+      "Stand with mid-foot under the bar, feet hip-width.",
+      "Grip the bar just outside your knees.",
+      "Brace your core and keep your back flat.",
+      "Push the floor away and stand up tall.",
+      "Lower the bar by pushing your hips back; never round your back."
+    ]
+  },
+  {
+    "id": "pull_up",
+    "name": "Pull-up",
+    "kind": "compound",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["pullup_bar"],
+    "met": 5,
+    "priority": 10,
+    "media_frames": [],
+    "instructions": [
+      "Hang from the bar with hands slightly wider than shoulders.",
+      "Pull your shoulder blades down.",
+      "Pull up until your chin clears the bar.",
+      "Lower all the way under control.",
+      "Avoid swinging or kipping."
+    ]
+  },
+  {
+    "id": "assisted_pull_up",
+    "name": "Assisted pull-up",
+    "kind": "compound",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["assisted_pullup_machine"],
+    "met": 4,
+    "priority": 25,
+    "media_frames": [],
+    "instructions": [
+      "Select the assistance weight and kneel on the pad.",
+      "Grip the handles wide.",
+      "Pull up until your chin passes the handles.",
+      "Lower slowly to straight arms.",
+      "Step off carefully, one leg at a time."
+    ]
+  },
+  {
+    "id": "lat_pulldown_wide",
+    "name": "Wide-grip lat pulldown",
+    "kind": "compound",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["lat_pulldown"],
+    "met": 4,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Adjust the thigh pad so you are locked in.",
+      "Grip the bar wider than shoulders.",
+      "Pull the bar to your upper chest, leading with the elbows.",
+      "Return slowly to straight arms.",
+      "Do not pull the bar behind your neck."
+    ]
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "Seated cable row",
+    "kind": "compound",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["seated_cable_row"],
+    "met": 4,
+    "priority": 25,
+    "media_frames": [],
+    "instructions": [
+      "Sit with feet on the platform and knees slightly bent.",
+      "Hold the handle with straight arms and a tall chest.",
+      "Pull the handle to your belly, squeezing your shoulder blades.",
+      "Return slowly without rounding forward.",
+      "Keep your lower back neutral throughout."
+    ]
+  },
+  {
+    "id": "barbell_row",
+    "name": "Barbell row",
+    "kind": "compound",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["barbell"],
+    "met": 5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Hold the bar with a shoulder-width grip.",
+      "Hinge at the hips until your torso is near 45 degrees.",
+      "Pull the bar to your lower ribs.",
+      "Lower under control.",
+      "Keep your back flat; reduce weight if it rounds."
+    ]
+  },
+  {
+    "id": "one_arm_db_row",
+    "name": "One-arm dumbbell row",
+    "kind": "compound",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["dumbbells", "flat_bench"],
+    "met": 4.5,
+    "priority": 30,
+    "media_frames": [],
+    "instructions": [
+      "Place one knee and hand on the bench.",
+      "Hold a dumbbell in the other hand, arm straight.",
+      "Pull the dumbbell to your hip.",
+      "Lower slowly.",
+      "Keep your back flat and avoid twisting."
+    ]
+  },
+  {
+    "id": "straight_arm_pulldown",
+    "name": "Straight-arm pulldown",
+    "kind": "isolation",
+    "primary_muscles": ["back"],
+    "secondary_muscles": ["biceps", "rear delts"],
+    "equipment": ["cable_crossover"],
+    "met": 3.5,
+    "priority": 50,
+    "media_frames": [],
+    "instructions": [
+      "Set a bar or rope at the top pulley.",
+      "Stand back and hinge slightly with straight arms.",
+      "Sweep the bar down to your thighs.",
+      "Return slowly to eye level.",
+      "Keep elbows soft but fixed."
+    ]
+  },
+  {
+    "id": "back_squat",
+    "name": "Back squat",
+    "kind": "compound",
+    "primary_muscles": ["legs"],
+    "secondary_muscles": ["glutes", "hamstrings"],
+    "equipment": ["barbell", "squat_rack"],
+    "met": 6,
+    "priority": 10,
+    "media_frames": [],
+    "instructions": [
+      "Set the bar at upper-chest height in the rack.",
+      "Rest it on your upper back and step out.",
+      "Sit down and back until thighs are at least parallel.",
+      "Drive up through your whole foot.",
+      "Set the safety arms before you start."
+    ]
+  },
+  {
+    "id": "leg_press",
+    "name": "Leg press",
+    "kind": "compound",
+    "primary_muscles": ["legs"],
+    "secondary_muscles": ["glutes", "hamstrings"],
+    "equipment": ["leg_press"],
+    "met": 5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Sit with your back flat on the pad.",
+      "Place feet shoulder-width on the platform.",
+      "Release the safeties and lower until knees reach about 90 degrees.",
+      "Press back up without locking your knees.",
+      "Keep your lower back on the pad at all times."
+    ]
+  },
+  {
+    "id": "hack_squat",
+    "name": "Hack squat",
+    "kind": "compound",
+    "primary_muscles": ["legs"],
+    "secondary_muscles": ["glutes", "hamstrings"],
+    "equipment": ["hack_squat"],
+    "met": 5,
+    "priority": 25,
+    "media_frames": [],
+    "instructions": [
+      "Stand with shoulders under the pads and feet mid-platform.",
+      "Release the handles.",
+      "Lower until thighs are about parallel.",
+      "Press back up through your heels.",
+      "Keep knees in line with your toes."
+    ]
+  },
+  {
+    "id": "goblet_squat",
+    "name": "Goblet squat",
+    "kind": "compound",
+    "primary_muscles": ["legs"],
+    "secondary_muscles": ["glutes", "hamstrings"],
+    "equipment": ["dumbbells"],
+    "met": 5,
+    "priority": 30,
+    "media_frames": [],
+    "instructions": [
+      "Hold one dumbbell vertically at your chest.",
+      "Stand with feet slightly wider than hips.",
+      "Squat down between your knees.",
+      "Stand back up tall.",
+      "Keep your chest up and heels down."
+    ]
+  },
+  {
+    "id": "romanian_deadlift",
+    "name": "Romanian deadlift",
+    "kind": "compound",
+    "primary_muscles": ["hamstrings"],
+    "secondary_muscles": ["glutes", "back"],
+    "equipment": ["barbell"],
+    "met": 5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Stand holding the bar at hip height.",
+      "Soften your knees.",
+      "Push your hips back and slide the bar down your thighs.",
+      "Stop when you feel a hamstring stretch, then stand up.",
+      "Keep the bar close and your back flat."
+    ]
+  },
+  {
+    "id": "db_lunge",
+    "name": "Dumbbell lunge",
+    "kind": "compound",
+    "primary_muscles": ["legs"],
+    "secondary_muscles": ["glutes", "hamstrings"],
+    "equipment": ["dumbbells"],
+    "met": 5,
+    "priority": 35,
+    "media_frames": [],
+    "instructions": [
+      "Hold a dumbbell in each hand.",
+      "Step forward into a long stride.",
+      "Lower until both knees are about 90 degrees.",
+      "Push back to standing and switch legs.",
+      "Keep your front knee over your foot, not past it."
+    ]
+  },
+  {
+    "id": "bodyweight_squat",
+    "name": "Bodyweight squat",
+    "kind": "compound",
+    "primary_muscles": ["legs"],
+    "secondary_muscles": ["glutes", "hamstrings"],
+    "equipment": [],
+    "met": 3.8,
+    "priority": 60,
+    "media_frames": [],
+    "instructions": [
+      "Stand with feet shoulder-width apart.",
+      "Reach your arms forward for balance.",
+      "Sit down and back as low as comfortable.",
+      "Stand back up.",
+      "Keep your heels on the floor."
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "name": "Leg extension",
+    "kind": "isolation",
+    "primary_muscles": ["quads"],
+    "secondary_muscles": [],
+    "equipment": ["leg_extension"],
+    "met": 3.5,
+    "priority": 40,
+    "media_frames": [],
+    "instructions": [
+      "Adjust the pad to sit just above your ankles.",
+      "Align your knees with the machine pivot.",
+      "Straighten your legs.",
+      "Lower slowly.",
+      "Avoid swinging the weight up."
+    ]
+  },
+  {
+    "id": "lying_leg_curl",
+    "name": "Leg curl",
+    "kind": "isolation",
+    "primary_muscles": ["hamstrings"],
+    "secondary_muscles": ["glutes", "back"],
+    "equipment": ["leg_curl"],
+    "met": 3.5,
+    "priority": 40,
+    "media_frames": [],
+    "instructions": [
+      "Lie face down with the pad above your heels.",
+      "Hold the handles.",
+      "Curl your heels toward your glutes.",
+      "Lower slowly.",
+      "Keep your hips pressed into the pad."
+    ]
+  },
+  {
+    "id": "standing_calf_raise",
+    "name": "Calf raise",
+    "kind": "isolation",
+    "primary_muscles": ["calves"],
+    "secondary_muscles": [],
+    "equipment": ["calf_raise_machine"],
+    "met": 3.5,
+    "priority": 50,
+    "media_frames": [],
+    "instructions": [
+      "Place the balls of your feet on the step, shoulders under the pads.",
+      "Lower your heels for a full stretch.",
+      "Rise up onto your toes.",
+      "Pause, then lower slowly.",
+      "Keep your knees straight but not locked."
+    ]
+  },
+  {
+    "id": "overhead_press",
+    "name": "Overhead press",
+    "kind": "compound",
+    "primary_muscles": ["shoulders"],
+    "secondary_muscles": ["triceps"],
+    "equipment": ["barbell"],
+    "met": 5,
+    "priority": 10,
+    "media_frames": [],
+    "instructions": [
+      "Hold the bar at your collarbones, hands just outside shoulders.",
+      "Brace your core and squeeze your glutes.",
+      "Press the bar straight overhead.",
+      "Lower back to your collarbones.",
+      "Do not lean back excessively."
+    ]
+  },
+  {
+    "id": "seated_db_press",
+    "name": "Seated dumbbell press",
+    "kind": "compound",
+    "primary_muscles": ["shoulders"],
+    "secondary_muscles": ["triceps"],
+    "equipment": ["dumbbells", "adjustable_bench"],
+    "met": 4.5,
+    "priority": 15,
+    "media_frames": [],
+    "instructions": [
+      "Set the bench upright.",
+      "Hold dumbbells at shoulder height, palms forward.",
+      "Press overhead until arms are straight.",
+      "Lower to ear level.",
+      "Keep your back against the pad."
+    ]
+  },
+  {
+    "id": "machine_shoulder_press",
+    "name": "Machine shoulder press",
+    "kind": "compound",
+    "primary_muscles": ["shoulders"],
+    "secondary_muscles": ["triceps"],
+    "equipment": ["shoulder_press_machine"],
+    "met": 4,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Adjust the seat so handles are at shoulder height.",
+      "Grip and press upward.",
+      "Lower slowly to the start.",
+      "Keep your back against the pad."
+    ]
+  },
+  {
+    "id": "lateral_raise",
+    "name": "Lateral raise",
+    "kind": "isolation",
+    "primary_muscles": ["shoulders"],
+    "secondary_muscles": ["triceps"],
+    "equipment": ["dumbbells"],
+    "met": 3.5,
+    "priority": 30,
+    "media_frames": [],
+    "instructions": [
+      "Stand holding light dumbbells at your sides.",
+      "Raise your arms out to shoulder height.",
+      "Lower slowly.",
+      "Keep a slight bend in the elbows and avoid shrugging."
+    ]
+  },
+  {
+    "id": "cable_lateral_raise",
+    "name": "Cable lateral raise",
+    "kind": "isolation",
+    "primary_muscles": ["shoulders"],
+    "secondary_muscles": ["triceps"],
+    "equipment": ["cable_crossover"],
+    "met": 3.5,
+    "priority": 35,
+    "media_frames": [],
+    "instructions": [
+      "Set a pulley low and stand side-on.",
+      "Hold the handle with the far hand.",
+      "Raise your arm out to shoulder height.",
+      "Lower slowly.",
+      "Keep your torso still."
+    ]
+  },
+  {
+    "id": "face_pull",
+    "name": "Face pull",
+    "kind": "isolation",
+    "primary_muscles": ["rear delts"],
+    "secondary_muscles": ["back"],
+    "equipment": ["cable_crossover"],
+    "met": 3.5,
+    "priority": 40,
+    "media_frames": [],
+    "instructions": [
+      "Set a rope at upper-chest height.",
+      "Hold the rope with thumbs toward you.",
+      "Pull toward your face, elbows high and wide.",
+      "Return slowly.",
+      "Use a light weight and stay upright."
+    ]
+  },
+  {
+    "id": "reverse_pec_deck",
+    "name": "Reverse pec deck",
+    "kind": "isolation",
+    "primary_muscles": ["rear delts"],
+    "secondary_muscles": ["back"],
+    "equipment": ["pec_deck"],
+    "met": 3.5,
+    "priority": 45,
+    "media_frames": [],
+    "instructions": [
+      "Sit facing the pad.",
+      "Grip the handles with arms straight forward.",
+      "Open your arms out to the sides.",
+      "Return slowly.",
+      "Keep your chest on the pad."
+    ]
+  },
+  {
+    "id": "barbell_curl",
+    "name": "Barbell curl",
+    "kind": "isolation",
+    "primary_muscles": ["biceps"],
+    "secondary_muscles": ["forearms"],
+    "equipment": ["barbell"],
+    "met": 3.5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Hold the bar with an underhand shoulder-width grip.",
+      "Curl the bar toward your shoulders.",
+      "Lower slowly to straight arms.",
+      "Keep your elbows at your sides and do not swing."
+    ]
+  },
+  {
+    "id": "ez_bar_curl",
+    "name": "EZ-bar curl",
+    "kind": "isolation",
+    "primary_muscles": ["biceps"],
+    "secondary_muscles": ["forearms"],
+    "equipment": ["ez_bar"],
+    "met": 3.5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Hold the angled grips of the EZ bar.",
+      "Curl up toward your chest.",
+      "Lower slowly.",
+      "Keep your upper arms still."
+    ]
+  },
+  {
+    "id": "hammer_curl",
+    "name": "Hammer curl",
+    "kind": "isolation",
+    "primary_muscles": ["biceps"],
+    "secondary_muscles": ["forearms"],
+    "equipment": ["dumbbells"],
+    "met": 3.5,
+    "priority": 25,
+    "media_frames": [],
+    "instructions": [
+      "Hold dumbbells with palms facing in.",
+      "Curl up toward your shoulders.",
+      "Lower slowly.",
+      "Keep your wrists straight and elbows still."
+    ]
+  },
+  {
+    "id": "cable_curl",
+    "name": "Cable curl",
+    "kind": "isolation",
+    "primary_muscles": ["biceps"],
+    "secondary_muscles": ["forearms"],
+    "equipment": ["cable_crossover"],
+    "met": 3.5,
+    "priority": 35,
+    "media_frames": [],
+    "instructions": [
+      "Attach a bar at the low pulley.",
+      "Stand facing it with an underhand grip.",
+      "Curl toward your shoulders.",
+      "Lower slowly.",
+      "Keep your elbows pinned."
+    ]
+  },
+  {
+    "id": "triceps_pushdown",
+    "name": "Triceps pushdown",
+    "kind": "isolation",
+    "primary_muscles": ["triceps"],
+    "secondary_muscles": ["chest", "shoulders"],
+    "equipment": ["cable_crossover"],
+    "met": 3.5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Attach a bar or rope at the high pulley.",
+      "Hold it with elbows at your sides.",
+      "Push down until arms are straight.",
+      "Return slowly to 90 degrees.",
+      "Do not let your elbows drift forward."
+    ]
+  },
+  {
+    "id": "skull_crusher",
+    "name": "Skull crusher",
+    "kind": "isolation",
+    "primary_muscles": ["triceps"],
+    "secondary_muscles": ["chest", "shoulders"],
+    "equipment": ["ez_bar", "flat_bench"],
+    "met": 3.5,
+    "priority": 30,
+    "media_frames": [],
+    "instructions": [
+      "Lie on the bench holding the EZ bar above your chest.",
+      "Bend your elbows to lower the bar toward your forehead.",
+      "Straighten your arms.",
+      "Keep your upper arms still and use a weight you control."
+    ]
+  },
+  {
+    "id": "dips",
+    "name": "Dips",
+    "kind": "compound",
+    "primary_muscles": ["triceps"],
+    "secondary_muscles": ["chest", "shoulders"],
+    "equipment": ["dip_station"],
+    "met": 5,
+    "priority": 15,
+    "media_frames": [],
+    "instructions": [
+      "Support yourself on straight arms.",
+      "Lower until elbows reach about 90 degrees.",
+      "Press back up.",
+      "Stop if you feel pain at the front of the shoulder."
+    ]
+  },
+  {
+    "id": "overhead_db_extension",
+    "name": "Overhead dumbbell extension",
+    "kind": "isolation",
+    "primary_muscles": ["triceps"],
+    "secondary_muscles": ["chest", "shoulders"],
+    "equipment": ["dumbbells"],
+    "met": 3.5,
+    "priority": 35,
+    "media_frames": [],
+    "instructions": [
+      "Hold one dumbbell overhead with both hands.",
+      "Lower it behind your head by bending the elbows.",
+      "Straighten your arms.",
+      "Keep your elbows pointing forward and your core braced."
+    ]
+  },
+  {
+    "id": "bench_dip",
+    "name": "Bench dip",
+    "kind": "compound",
+    "primary_muscles": ["triceps"],
+    "secondary_muscles": ["chest", "shoulders"],
+    "equipment": ["flat_bench"],
+    "met": 3.8,
+    "priority": 45,
+    "media_frames": [],
+    "instructions": [
+      "Sit on the bench edge with hands beside your hips.",
+      "Slide forward off the bench.",
+      "Lower until elbows reach about 90 degrees.",
+      "Press back up.",
+      "Keep your back close to the bench."
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "kind": "core",
+    "primary_muscles": ["core"],
+    "secondary_muscles": [],
+    "equipment": [],
+    "met": 3.8,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Rest on your forearms and toes.",
+      "Keep a straight line from head to heels.",
+      "Brace your core and breathe steadily.",
+      "Hold for the target seconds.",
+      "Stop if your lower back sags."
+    ]
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "kind": "core",
+    "primary_muscles": ["core"],
+    "secondary_muscles": [],
+    "equipment": [],
+    "met": 3.8,
+    "priority": 40,
+    "media_frames": [],
+    "instructions": [
+      "Lie on your back with knees bent.",
+      "Place hands lightly beside your head.",
+      "Curl your shoulders off the floor.",
+      "Lower slowly.",
+      "Do not pull on your neck."
+    ]
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging leg raise",
+    "kind": "core",
+    "primary_muscles": ["core"],
+    "secondary_muscles": [],
+    "equipment": ["pullup_bar"],
+    "met": 3.8,
+    "priority": 25,
+    "media_frames": [],
+    "instructions": [
+      "Hang from the bar with straight arms.",
+      "Raise your legs until thighs are parallel to the floor.",
+      "Lower slowly.",
+      "Avoid swinging."
+    ]
+  },
+  {
+    "id": "cable_crunch",
+    "name": "Cable crunch",
+    "kind": "core",
+    "primary_muscles": ["core"],
+    "secondary_muscles": [],
+    "equipment": ["cable_crossover"],
+    "met": 3.5,
+    "priority": 35,
+    "media_frames": [],
+    "instructions": [
+      "Kneel facing the high pulley holding a rope by your head.",
+      "Crunch down, bringing elbows toward thighs.",
+      "Return slowly.",
+      "Move from the abs, not the hips."
+    ]
+  },
+  {
+    "id": "kettlebell_swing",
+    "name": "Kettlebell swing",
+    "kind": "compound",
+    "primary_muscles": ["glutes"],
+    "secondary_muscles": ["hamstrings", "core"],
+    "equipment": ["kettlebell"],
+    "met": 6,
+    "priority": 30,
+    "media_frames": [],
+    "instructions": [
+      "Stand with feet wider than hips, kettlebell in front.",
+      "Hinge and hike the bell back between your legs.",
+      "Snap your hips forward to swing it to chest height.",
+      "Let it fall back and repeat.",
+      "Keep your back flat; the power comes from the hips."
+    ]
+  },
+  {
+    "id": "treadmill_incline_walk",
+    "name": "Incline walk",
+    "kind": "cardio",
+    "primary_muscles": ["cardio"],
+    "secondary_muscles": [],
+    "equipment": ["treadmill"],
+    "met": 5,
+    "priority": 10,
+    "media_frames": [],
+    "instructions": [
+      "Set an incline of 8 to 12 percent.",
+      "Walk at a brisk, steady pace.",
+      "Swing your arms naturally.",
+      "Avoid holding the handrails.",
+      "Use the safety clip."
+    ]
+  },
+  {
+    "id": "treadmill_run",
+    "name": "Treadmill run",
+    "kind": "cardio",
+    "primary_muscles": ["cardio"],
+    "secondary_muscles": [],
+    "equipment": ["treadmill"],
+    "met": 9.8,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Start with a 3-minute walk.",
+      "Increase to a pace you can hold while talking in short phrases.",
+      "Land softly under your hips.",
+      "Cool down with a walk.",
+      "Use the safety clip."
+    ]
+  },
+  {
+    "id": "stationary_bike",
+    "name": "Stationary bike",
+    "kind": "cardio",
+    "primary_muscles": ["cardio"],
+    "secondary_muscles": [],
+    "equipment": ["stationary_bike"],
+    "met": 6.8,
+    "priority": 15,
+    "media_frames": [],
+    "instructions": [
+      "Set the seat so your knee is slightly bent at the bottom.",
+      "Pedal at a steady cadence.",
+      "Add resistance gradually.",
+      "Keep your back relaxed."
+    ]
+  },
+  {
+    "id": "elliptical",
+    "name": "Elliptical",
+    "kind": "cardio",
+    "primary_muscles": ["cardio"],
+    "secondary_muscles": [],
+    "equipment": ["elliptical"],
+    "met": 5,
+    "priority": 20,
+    "media_frames": [],
+    "instructions": [
+      "Step on and hold the handles.",
+      "Push and pull in a smooth rhythm.",
+      "Raise resistance to stay challenged.",
+      "Stand tall and keep your feet flat."
+    ]
+  },
+  {
+    "id": "rowing",
+    "name": "Rowing machine",
+    "kind": "cardio",
+    "primary_muscles": ["cardio"],
+    "secondary_muscles": [],
+    "equipment": ["rowing_machine"],
+    "met": 7,
+    "priority": 25,
+    "media_frames": [],
+    "instructions": [
+      "Strap in and hold the handle.",
+      "Push with legs, then lean back, then pull arms.",
+      "Return in reverse order: arms, body, legs.",
+      "Keep your back straight throughout."
+    ]
+  }
+]

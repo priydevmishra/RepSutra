@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RepSutra</string>
+    <string name="title_activity_main">RepSutra</string>
+    <string name="package_name">com.repsutra.app</string>
+    <string name="custom_url_scheme">com.repsutra.app</string>
+</resources>
