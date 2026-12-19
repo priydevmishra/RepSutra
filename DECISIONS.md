@@ -50,3 +50,15 @@ Choices made where the spec was silent or where a spec item had to change. Newes
 ## Media
 
 - **Exercise demo frames are not shipped yet.** The `free-exercise-db` images have open licence questions in that repo's issues (#2, #12), so the app shows a neutral placeholder. The `ExerciseDemo` component already supports two-frame animation once `media_frames` are set. Owner decision 4 is still open.
+
+## Phase 2
+
+- Daily logs (meals, water, sleep, weight) are written through the outbox like workouts, so they work offline. Screens add still-unsynced logs to the server totals (`withPending`), and cached reads refresh after each sync.
+- Meal totals are always recomputed from the items by `sumItems` (client and `POST /meals`).
+- `GET /meals/recent` returns the last distinct foods for one-tap logging. Favourites: `GET/POST/DELETE /favourites`, `POST /favourites/:id/use`.
+- Day totals are summed in code from the raw logs for one local day (`dayBounds`). The `daily_totals` view (now with carbs and fat, migration 0002) stays for SQL reporting.
+- Timezone maths uses `Intl` helpers in `packages/shared` (`zonedTime`, `dayBounds`, `localDate`) instead of `@date-fns/tz` (tested with a DST zone). `date-fns` is no longer imported by the app.
+- Water shows litres rounded down to 0.1 L (2,950 ml → "2.9 L", matching the spec's examples).
+- One `planReminders` function plans every local notification type for 7 days; it reschedules (debounced) when the plan, daily times, logged wake or today's food/water change. Water reminders for today are skipped when on pace. The bedtime notification carries a "Sleeping now" action.
+- An open sleep log is kept in localStorage so "I'm up" works offline; one sleep log per wake-up day.
+- Settings gained a Profile and goal sheet (body stats, goal, calorie override, sleep target).

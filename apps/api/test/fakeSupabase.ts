@@ -93,6 +93,8 @@ export function fakeSupabase(
       delete: () => ((mode = 'delete'), b),
       eq: (c: string, v: any) => (filters.push((r) => r[c] === v), b),
       neq: (c: string, v: any) => (filters.push((r) => r[c] !== v), b),
+      is: (c: string, v: any) => (filters.push((r) => (r[c] ?? null) === v), b),
+      lte: (c: string, v: any) => (filters.push((r) => r[c] <= v), b),
       in: (c: string, v: any[]) => (filters.push((r) => v.includes(r[c])), b),
       gt: (c: string, v: any) => (filters.push((r) => r[c] > v), b),
       gte: (c: string, v: any) => (filters.push((r) => r[c] >= v), b),

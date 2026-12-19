@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { WorkoutTemplate } from '@repsutra/shared';
-import { planWorkoutReminders } from '../src/lib/notifications.ts';
+import { planReminders, planWorkoutReminders } from '../src/lib/notifications.ts';
 import { move } from '../src/features/plan/DayEditor.tsx';
 
 const day = (isoWeekday: number, rest = false): WorkoutTemplate => ({
@@ -35,7 +35,6 @@ describe('workout reminders', () => {
     const list = planWorkoutReminders({ plan, gymTime: '18:00', timezone: 'Asia/Kolkata', now });
     expect(list).toHaveLength(6); // Sat..Fri minus Sunday
     expect(list[0]!.at.toISOString()).toBe('2026-12-19T12:15:00.000Z'); // 17:45 IST
-    expect(list[0]!.title).toBe('Chest + triceps in 15 min');
     expect(list[1]!.body).toBe("Check today's plan");
     expect(list.some((n) => n.at.toISOString().startsWith('2026-12-20'))).toBe(false); // Sunday rest
   });
@@ -70,6 +69,78 @@ describe('workout reminders', () => {
     expect(planWorkoutReminders({ plan, gymTime: null, timezone: 'Asia/Kolkata', now })).toEqual(
       [],
     );
+  });
+});
+
+describe('all reminders (phase 2)', () => {
+  const now = new Date('2026-12-19T00:30:00Z'); // Sat 06:00 IST
+  const base = {
+    plan,
+    timezone: 'Asia/Kolkata',
+    wakeTime: '06:30',
+    sleepTime: '23:00',
+    gymTime: '18:00',
+    gymDurationMin: 60,
+  };
+  const today = {
+    date: '2026-12-19',
+    wake: '07:30',
+    waterMl: 0,
+    waterTargetMl: 2950,
+    kcalIn: 1200,
+    kcalTarget: 2230,
+    kcalBurned: 300,
+  };
+
+  it('covers every type with today-specific text', () => {
+    const list = planReminders({ ...base, today, now });
+    const todays = list.filter((n) => n.at < new Date('2026-12-19T18:30:00Z'));
+    const types = new Set(todays.map((n) => n.type));
+    for (const t of [
+      'morning_brief',
+      'pre_meal',
+      'workout',
+      'post_meal',
+      'meal',
+      'water',
+      'bedtime',
+      'evening_summary',
+    ])
+      expect(types).toContain(t);
+    const brief = todays.find((n) => n.type === 'morning_brief')!;
+    expect(brief.at.toISOString()).toBe('2026-12-19T02:15:00.000Z'); // logged wake 07:30 + 15
+    expect(brief.body).toBe('Chest + triceps today · Breakfast 08:15 · Water 2.9 L');
+    expect(todays.find((n) => n.type === 'workout')!.title).toBe('Chest + triceps in 15 min');
+    expect(todays.find((n) => n.type === 'pre_meal')!.body).toContain('≈450 kcal');
+    expect(todays.find((n) => n.type === 'bedtime')).toMatchObject({ actionTypeId: 'BEDTIME' });
+    expect(todays.find((n) => n.type === 'evening_summary')!.body).toBe(
+      'Today: 1,200 / 2,230 kcal · 0.0 L water · 300 kcal burned',
+    );
+    // Sunday is a rest day: no workout or pre-workout meal.
+    const sunday = list.filter(
+      (n) => n.at >= new Date('2026-12-19T18:30:00Z') && n.at < new Date('2026-12-20T18:30:00Z'),
+    );
+    expect(sunday.some((n) => n.type === 'workout' || n.type === 'pre_meal')).toBe(false);
+  });
+
+  it('skips water reminders when on pace', () => {
+    const behind = planReminders({ ...base, today, now }).filter(
+      (n) => n.type === 'water' && n.at < new Date('2026-12-19T18:30:00Z'),
+    );
+    const ahead = planReminders({ ...base, today: { ...today, waterMl: 2900 }, now }).filter(
+      (n) => n.type === 'water' && n.at < new Date('2026-12-19T18:30:00Z'),
+    );
+    expect(behind.length).toBeGreaterThan(ahead.length);
+    expect(behind[0]!.title).toMatch(/^Drink \d+ ml$/);
+  });
+
+  it('no duplicates after 3 reschedules', () => {
+    const runs = [0, 1, 2].map((k) =>
+      planReminders({ ...base, today, now: new Date(now.getTime() + k * 1000) }),
+    );
+    const ids = runs.flat().map((n) => n.id);
+    expect(new Set(ids).size).toBe(runs[0]!.length);
+    expect(new Set(runs[0]!.map((n) => n.id)).size).toBe(runs[0]!.length);
   });
 });
 

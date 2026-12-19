@@ -15,6 +15,9 @@ import { Skeleton } from '../../ui/Skeleton.tsx';
 import { TopBar } from '../../ui/TopBar.tsx';
 import { prefetchLastSets, useStartWorkout } from '../workout/start.ts';
 import { useWorkout } from '../workout/store.ts';
+import { useSync } from '../../lib/sync.ts';
+import { NutritionCard, SleepCard, TimelineCard, WaterCard } from './Cards.tsx';
+import { withPending } from './dayView.ts';
 
 export function TodayScreen() {
   const today = useToday();
@@ -139,8 +142,48 @@ export function TodayScreen() {
             )}
           </Card>
         )}
+        {t && me.data && (
+          <DayCards
+            t={t}
+            tz={me.data.profile.timezone}
+            usualWake={me.data.profile.wakeTime}
+            usualSleep={me.data.profile.sleepTime}
+            onFood={() => navigate('/food')}
+          />
+        )}
       </Screen>
       <BottomNav />
     </>
+  );
+}
+
+function DayCards(p: {
+  t: NonNullable<ReturnType<typeof useToday>['data']>;
+  tz: string;
+  usualWake: string;
+  usualSleep: string;
+  onFood: () => void;
+}) {
+  const ops = useSync((s) => s.pendingOps);
+  const totals = withPending(p.t.totals, ops, p.tz, p.t.date);
+  return (
+    <div className="mt-4 flex flex-col gap-4">
+      <TimelineCard timeline={p.t.timeline} now={new Date()} />
+      <NutritionCard totals={totals} targets={p.t.targets} onOpen={p.onFood} />
+      {p.t.targets && (
+        <WaterCard
+          totalMl={totals.waterMl}
+          targetMl={p.t.targets.waterMl}
+          timeline={p.t.timeline}
+        />
+      )}
+      <SleepCard
+        sleep={p.t.sleep}
+        tz={p.tz}
+        usualWake={p.usualWake}
+        usualSleep={p.usualSleep}
+        date={p.t.date}
+      />
+    </div>
   );
 }

@@ -7,18 +7,25 @@ import { uuid } from './ids.ts';
 
 interface SyncState {
   pending: number;
+  /** Pending ops, so screens can show unsynced logs immediately. */
+  pendingOps: OutboxOp[];
   rejected: number;
   lastSyncAt: number | null;
 }
-export const useSync = create<SyncState>(() => ({ pending: 0, rejected: 0, lastSyncAt: null }));
+export const useSync = create<SyncState>(() => ({
+  pending: 0,
+  pendingOps: [],
+  rejected: 0,
+  lastSyncAt: null,
+}));
 
 async function refreshCounts() {
   const db = await getDb();
-  const [pending, rejected] = await Promise.all([
-    db.outbox.where('status').equals('pending').count(),
+  const [pendingOps, rejected] = await Promise.all([
+    db.outbox.where('status').equals('pending').sortBy('createdAt'),
     db.outbox.where('status').equals('rejected').count(),
   ]);
-  useSync.setState({ pending, rejected });
+  useSync.setState({ pending: pendingOps.length, pendingOps, rejected });
 }
 
 let lastCreated = 0;
@@ -52,12 +59,19 @@ const defaultSender: Sender = (ops) =>
   });
 
 let running: Promise<void> | null = null;
+const syncedListeners = new Set<() => void>();
+/** Called after ops reached the server, so cached reads can be refetched. */
+export const onSynced = (l: () => void) => (
+  syncedListeners.add(l),
+  () => syncedListeners.delete(l)
+);
 
 /** Send pending ops in order, ≤ 100 per request. Applied ops are removed, rejected ops are kept for review. */
 export function drain(send: Sender = defaultSender): Promise<void> {
   if (running) return running;
   running = (async () => {
     const db = await getDb();
+    let synced = false;
     try {
       for (;;) {
         const batch = await db.outbox.where('status').equals('pending').sortBy('createdAt');
@@ -80,12 +94,14 @@ export function drain(send: Sender = defaultSender): Promise<void> {
           }
         });
         useSync.setState({ lastSyncAt: Date.now() });
+        synced = true;
       }
     } catch (e) {
       console.warn('sync failed', e);
     } finally {
       running = null;
       await refreshCounts();
+      if (synced) for (const l of syncedListeners) l();
     }
   })();
   return running;

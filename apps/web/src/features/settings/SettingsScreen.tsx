@@ -24,6 +24,7 @@ import { SegmentedControl } from '../../ui/SegmentedControl.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
 import { toast } from '../../ui/Toast.tsx';
 import { TopBar } from '../../ui/TopBar.tsx';
+import { ProfileSheet } from './ProfileSheet.tsx';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -41,6 +42,7 @@ export function SettingsScreen() {
   const [theme, setThemeState] = useState<Theme>(getTheme());
   const [prefs, setPrefs] = useState<ReminderPrefs>(loadPrefs());
   const [times, setTimes] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const p = me.data?.profile;
   const t = me.data?.targets;
 
@@ -194,6 +196,9 @@ export function SettingsScreen() {
         </Section>
       </Screen>
 
+      {me.data && profileOpen && (
+        <ProfileSheet me={me.data} open={profileOpen} onClose={() => setProfileOpen(false)} />
+      )}
       <Sheet open={times} onClose={() => setTimes(false)} title="Daily times">
         {p && (
           <TimesForm

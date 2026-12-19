@@ -6,3 +6,4 @@ export * from './plan.ts';
 export * from './session.ts';
 export * from './sync.ts';
 export * from './app.ts';
+export * from './logs.ts';

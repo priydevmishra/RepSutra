@@ -7,3 +7,5 @@ export * from './steps.ts';
 export * from './time.ts';
 export * from './timeline.ts';
 export * from './sleep.ts';
+export * from './zone.ts';
+export * from './nutrition.ts';

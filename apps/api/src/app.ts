@@ -14,6 +14,13 @@ import { publicRoutes } from './routes/public.ts';
 import { sessionRoutes } from './routes/sessions.ts';
 import { syncRoutes } from './routes/sync.ts';
 import { todayRoutes } from './routes/today.ts';
+import {
+  bodyRoutes,
+  favouriteRoutes,
+  mealRoutes,
+  sleepRoutes,
+  waterRoutes,
+} from './routes/logs.ts';
 
 export function createApp(deps: Deps) {
   const app = new Hono<AppEnv>();
@@ -43,6 +50,11 @@ export function createApp(deps: Deps) {
   v1.route('/plan', planRoutes);
   v1.route('/sessions', sessionRoutes);
   v1.route('/sync', syncRoutes);
+  v1.route('/meals', mealRoutes);
+  v1.route('/favourites', favouriteRoutes);
+  v1.route('/water', waterRoutes);
+  v1.route('/sleep', sleepRoutes);
+  v1.route('/body-metrics', bodyRoutes);
 
   app.route('/v1', v1);
   app.onError(onError);

@@ -1,6 +1,14 @@
-import { notificationId, toMinutes, type WorkoutTemplate } from '@repsutra/shared';
-import { TZDate } from '@date-fns/tz';
-import { addDays } from 'date-fns/addDays';
+import {
+  addDaysYmd,
+  dayTimeline,
+  isoWeekday,
+  localDate,
+  notificationId,
+  toMinutes,
+  waterPerSlotMl,
+  zonedTime,
+  type WorkoutTemplate,
+} from '@repsutra/shared';
 import { isNative } from './native.ts';
 
 export const REST_TYPE = 'rest_timer';
@@ -49,12 +57,161 @@ export interface PlannedNotification {
   body: string;
   at: Date;
   type: string;
+  actionTypeId?: string;
 }
 
+export interface ReminderInput {
+  plan: WorkoutTemplate[];
+  timezone: string;
+  wakeTime: string;
+  sleepTime: string;
+  gymTime: string | null;
+  gymDurationMin: number;
+  prefs?: ReminderPrefs;
+  /** Today's numbers, for the texts of today's notifications. */
+  today?: {
+    date: string;
+    wake: string;
+    waterMl: number;
+    waterTargetMl: number;
+    kcalIn: number;
+    kcalTarget: number | null;
+    kcalBurned: number;
+  };
+  now?: Date;
+}
+
+const hhmm = (m: number) =>
+  `${String(Math.floor((((m % 1440) + 1440) % 1440) / 60)).padStart(2, '0')}:${String((((m % 1440) + 1440) % 1440) % 60).padStart(2, '0')}`;
+const L = (ml: number) => (Math.floor(ml / 100) / 10).toFixed(1);
+const MEAL_NAME: Record<string, string> = {
+  breakfast: 'Breakfast',
+  lunch: 'Lunch',
+  dinner: 'Dinner',
+};
+
 /**
- * Workout reminders for the next 7 days (gym time − 15 min on training days), in the user's timezone.
- * Pure so it can be tested; ids are deterministic so rescheduling replaces instead of duplicating.
+ * All local reminders for the next 7 days (§12.2), in the user's timezone. Pure, so it is tested.
+ * Ids come from type + local date-time, so rescheduling replaces instead of duplicating.
  */
+export function planReminders(p: ReminderInput): PlannedNotification[] {
+  const now = p.now ?? new Date();
+  const prefs = p.prefs ?? DEFAULT_PREFS;
+  const out: PlannedNotification[] = [];
+  const startDate = localDate(p.timezone, now);
+  for (let i = 0; i < 7; i++) {
+    const date = addDaysYmd(startDate, i);
+    const t = p.plan.find((x) => x.isoWeekday === isoWeekday(date));
+    const gymDay = !!t && !t.isRestDay && t.exercises.length > 0 && !!p.gymTime;
+    const isToday = i === 0 && p.today?.date === date;
+    const wake = isToday ? p.today!.wake : p.wakeTime;
+    const slots = dayTimeline({
+      wake,
+      sleep: p.sleepTime,
+      gymTime: gymDay ? p.gymTime : null,
+      gymMinutes: p.gymDurationMin,
+    });
+    const add = (
+      type: string,
+      time: string,
+      title: string,
+      body: string,
+      actionTypeId?: string,
+    ) => {
+      let day = date;
+      // Times after midnight (late sleepers) belong to the next calendar day.
+      if (toMinutes(time) < toMinutes(wake) && type !== 'morning_brief') day = addDaysYmd(date, 1);
+      const at = zonedTime(p.timezone, day, time);
+      if (at.getTime() <= now.getTime()) return;
+      out.push({
+        id: notificationId(type, `${day}T${time}`),
+        type,
+        title,
+        body,
+        at,
+        ...(actionTypeId ? { actionTypeId } : {}),
+      });
+    };
+
+    const breakfast = slots.find((s) => s.slot === 'breakfast');
+    if (prefs.morningBrief) {
+      const body = isToday
+        ? [
+            gymDay ? `${t!.name} today` : 'Rest day',
+            breakfast && `Breakfast ${breakfast.time}`,
+            `Water ${L(p.today!.waterTargetMl)} L`,
+          ]
+            .filter(Boolean)
+            .join(' · ')
+        : "Check today's plan";
+      add('morning_brief', hhmm(toMinutes(wake) + 15), 'Good morning', body);
+    }
+    for (const s of slots) {
+      const kcal =
+        isToday && p.today!.kcalTarget && s.kcalShare
+          ? Math.round((p.today!.kcalTarget * s.kcalShare) / 10) * 10
+          : null;
+      if (s.kind === 'meal' && prefs.meals) {
+        if (s.isPreWorkout)
+          add(
+            'pre_meal',
+            s.time,
+            'Pre-workout meal now',
+            kcal ? `Something light with carbs (≈${kcal} kcal)` : 'Something light with carbs',
+          );
+        else if (s.isPostWorkout) add('post_meal', s.time, 'Post-workout meal', '30 g+ protein');
+        else
+          add(
+            'meal',
+            s.time,
+            `${MEAL_NAME[s.slot] ?? 'Snack'} time`,
+            kcal ? `About ${kcal} kcal` : "Check today's plan",
+          );
+      }
+      if (s.kind === 'water' && prefs.water) {
+        if (isToday) {
+          const all = slots.filter((x) => x.kind === 'water');
+          const idx = all.indexOf(s);
+          const expectedBefore = (p.today!.waterTargetMl * idx) / all.length;
+          if (p.today!.waterMl >= expectedBefore + p.today!.waterTargetMl / all.length) continue; // on pace
+          const per = waterPerSlotMl(p.today!.waterTargetMl - p.today!.waterMl, all.length - idx);
+          add(
+            'water',
+            s.time,
+            `Drink ${per} ml`,
+            `${L(p.today!.waterMl)} / ${L(p.today!.waterTargetMl)} L`,
+          );
+        } else add('water', s.time, 'Time for water', 'A glass now keeps you on pace');
+      }
+      if (s.kind === 'gym' && prefs.workout) {
+        add(
+          'workout',
+          hhmm(toMinutes(s.time) - 15),
+          isToday ? `${t!.name} in 15 min` : 'Workout in 15 min',
+          isToday ? `${t!.exercises.length} exercises` : "Check today's plan",
+        );
+      }
+    }
+    if (prefs.bedtime)
+      add(
+        'bedtime',
+        hhmm(toMinutes(p.sleepTime) - 30),
+        'Wind down',
+        'Tap when going to sleep',
+        'BEDTIME',
+      );
+    if (prefs.eveningSummary) {
+      const body =
+        isToday && p.today!.kcalTarget
+          ? `Today: ${p.today!.kcalIn.toLocaleString('en-IN')} / ${p.today!.kcalTarget.toLocaleString('en-IN')} kcal · ${L(p.today!.waterMl)} L water · ${Math.round(p.today!.kcalBurned)} kcal burned`
+          : 'See how today went';
+      add('evening_summary', '21:00', 'Evening summary', body);
+    }
+  }
+  return out;
+}
+
+/** Back-compat helper: just the workout reminders. */
 export function planWorkoutReminders(p: {
   plan: WorkoutTemplate[];
   gymTime: string | null;
@@ -62,54 +219,52 @@ export function planWorkoutReminders(p: {
   now?: Date;
 }): PlannedNotification[] {
   if (!p.gymTime) return [];
-  const now = p.now ?? new Date();
-  const out: PlannedNotification[] = [];
-  const startMin = toMinutes(p.gymTime) - 15;
-  for (let i = 0; i < 7; i++) {
-    const day = addDays(new TZDate(now, p.timezone), i);
-    const isoWeekday = ((day.getDay() + 6) % 7) + 1;
-    const t = p.plan.find((x) => x.isoWeekday === isoWeekday);
-    if (!t || t.isRestDay || !t.exercises.length) continue;
-    const at = new TZDate(
-      day.getFullYear(),
-      day.getMonth(),
-      day.getDate(),
-      Math.floor(startMin / 60),
-      startMin % 60,
-      0,
-      p.timezone,
-    );
-    if (at.getTime() <= now.getTime()) continue;
-    const local = `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}T${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
-    out.push({
-      id: notificationId('workout', local),
-      type: 'workout',
-      title: i === 0 ? `${t.name} in 15 min` : 'Workout in 15 min',
-      body: i === 0 ? `${t.exercises.length} exercises` : "Check today's plan",
-      at: new Date(at.getTime()),
-    });
-  }
-  return out;
+  return planReminders({
+    ...p,
+    wakeTime: '06:00',
+    sleepTime: '23:00',
+    gymDurationMin: 60,
+    prefs: {
+      workout: true,
+      meals: false,
+      water: false,
+      bedtime: false,
+      morningBrief: false,
+      eveningSummary: false,
+    },
+  });
+}
+
+let actionsReady = false;
+/** Register the bedtime "Sleeping now" action and its handler once. */
+async function ensureActions(onSleepNow: () => void) {
+  if (actionsReady) return;
+  actionsReady = true;
+  const ln = await plugin();
+  await ln.registerActionTypes({
+    types: [{ id: 'BEDTIME', actions: [{ id: 'sleep_now', title: 'Sleeping now' }] }],
+  });
+  await ln.addListener('localNotificationActionPerformed', (e) => {
+    if (e.actionId === 'sleep_now') onSleepNow();
+  });
 }
 
 /** Cancel pending app notifications (except a running rest timer) and schedule the next 7 days. */
-export async function rescheduleAll(p: {
-  plan: WorkoutTemplate[];
-  gymTime: string | null;
-  timezone: string;
-}): Promise<void> {
-  if (!isNative()) return;
+export async function rescheduleAll(
+  input: ReminderInput & { onSleepNow?: () => void },
+): Promise<number> {
+  if (!isNative()) return 0;
   const ln = await plugin();
   const perm = await ln.checkPermissions();
-  if (perm.display !== 'granted') return;
+  if (perm.display !== 'granted') return 0;
+  if (input.onSleepNow) await ensureActions(input.onSleepNow);
   const pending = await ln.getPending();
-  const keep = new Set<number>();
   const rest = localStorage.getItem('repsutra-rest-id');
-  if (rest) keep.add(Number(rest));
-  const cancel = pending.notifications.filter((n) => !keep.has(n.id)).map((n) => ({ id: n.id }));
+  const cancel = pending.notifications
+    .filter((n) => String(n.id) !== rest)
+    .map((n) => ({ id: n.id }));
   if (cancel.length) await ln.cancel({ notifications: cancel });
-  const prefs = loadPrefs();
-  const list = prefs.workout ? planWorkoutReminders(p) : [];
+  const list = planReminders({ ...input, prefs: loadPrefs() });
   if (list.length) {
     await ln.schedule({
       notifications: list.map((n) => ({
@@ -117,9 +272,11 @@ export async function rescheduleAll(p: {
         title: n.title,
         body: n.body,
         schedule: { at: n.at, allowWhileIdle: true },
+        ...(n.actionTypeId ? { actionTypeId: n.actionTypeId } : {}),
       })),
     });
   }
+  return list.length;
 }
 
 /** Rest timer end: fires only matters when the app is in the background. */

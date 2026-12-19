@@ -50,7 +50,7 @@ export function AppRoutes() {
         <Route path="/equipment" component={EquipmentScreen} />
         <Route path="/workout/done" component={SummaryScreen} />
         <Route path="/workout/:sessionId" component={WorkoutScreen} />
-        <Route path="/food" component={FoodScreen} />
+        <Route path="/food">{() => <FoodScreen />}</Route>
         <Route path="/progress" component={ProgressScreen} />
         <Route path="/settings" component={SettingsScreen} />
         <Route>
