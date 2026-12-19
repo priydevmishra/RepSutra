@@ -16,6 +16,8 @@
     "LATEST_APK_URL": "",
     "LATEST_NOTES": "",
     "AI_DAILY_LIMIT": "30",
+    // Pick a fast, low-cost Grok model name from the xAI console.
+    "XAI_MODEL": "",
   },
   // Secrets (set with `npx wrangler secret put NAME`):
   //   SUPABASE_SERVICE_KEY, SUPABASE_JWT_SECRET (legacy HS256 only), XAI_API_KEY, TG_BOT_TOKEN, TG_WEBHOOK_SECRET

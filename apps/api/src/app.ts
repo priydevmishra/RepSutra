@@ -14,6 +14,7 @@ import { publicRoutes } from './routes/public.ts';
 import { sessionRoutes } from './routes/sessions.ts';
 import { syncRoutes } from './routes/sync.ts';
 import { todayRoutes } from './routes/today.ts';
+import { aiRoutes } from './routes/ai.ts';
 import {
   bodyRoutes,
   favouriteRoutes,
@@ -55,6 +56,7 @@ export function createApp(deps: Deps) {
   v1.route('/water', waterRoutes);
   v1.route('/sleep', sleepRoutes);
   v1.route('/body-metrics', bodyRoutes);
+  v1.route('/ai', aiRoutes(deps));
 
   app.route('/v1', v1);
   app.onError(onError);

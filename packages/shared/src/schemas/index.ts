@@ -7,3 +7,4 @@ export * from './session.ts';
 export * from './sync.ts';
 export * from './app.ts';
 export * from './logs.ts';
+export * from './ai.ts';

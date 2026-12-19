@@ -13,6 +13,9 @@ export interface Env {
   AI_DAILY_LIMIT?: string;
   XAI_API_KEY?: string;
   XAI_MODEL?: string;
+  TG_BOT_TOKEN?: string;
+  TG_WEBHOOK_SECRET?: string;
+  TG_BOT_USERNAME?: string;
 }
 
 export interface Variables {
@@ -27,4 +30,7 @@ export type AppEnv = { Bindings: Env; Variables: Variables };
 export interface Deps {
   verifyToken(token: string, env: Env): Promise<{ sub: string }>;
   userDb(token: string, env: Env): SupabaseClient;
+  /** Service-role client: AI cache, cron, Telegram webhook, reports only. */
+  serviceDb(env: Env): SupabaseClient;
+  ai(env: Env): import('./services/ai.ts').AiService | null;
 }

@@ -62,3 +62,13 @@ Choices made where the spec was silent or where a spec item had to change. Newes
 - One `planReminders` function plans every local notification type for 7 days; it reschedules (debounced) when the plan, daily times, logged wake or today's food/water change. Water reminders for today are skipped when on pace. The bedtime notification carries a "Sleeping now" action.
 - An open sleep log is kept in localStorage so "I'm up" works offline; one sleep log per wake-up day.
 - Settings gained a Profile and goal sheet (body stats, goal, calorie override, sleep target).
+
+## Phase 3
+
+- `AIService` (`apps/api/src/services/ai.ts`) sits on a one-method `ChatProvider` interface; `xaiProvider` uses plain `fetch` to `https://api.x.ai/v1/chat/completions`. Swapping vendors means writing another provider.
+- `XAI_MODEL` has no default: AI routes answer 503 until both `XAI_API_KEY` and `XAI_MODEL` are set (pick the model in the xAI console).
+- If a reply has the right shape but fails a number check (meal plan not within ±10%), it is retried once and then corrected by code (proportional scaling) rather than thrown away.
+- Cache key = sha256(kind + canonical JSON of {input, local day}). Fallback answers are never cached and don't count toward the daily cap. The cap counts today's `ai_suggestions` rows (local day).
+- `ai_suggestions` is read and written with the service-role client (the table has no client policies), always filtered by the caller's verified `user_id`.
+- `POST /ai/meal-plan` also accepts `slot` + `avoid` so "Swap" re-plans one meal.
+- A favourite whose name matches the text exactly is returned without calling the AI.

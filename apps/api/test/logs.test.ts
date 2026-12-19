@@ -15,6 +15,8 @@ let tables: Record<string, Record<string, unknown>[]>;
 const app = createApp({
   verifyToken: async () => ({ sub: A }),
   userDb: () => fakeSupabase(tables, A),
+  serviceDb: () => fakeSupabase(tables, A),
+  ai: () => null,
 });
 const call = async (method: string, path: string, body?: unknown) => {
   const r = await app.request(

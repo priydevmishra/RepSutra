@@ -24,7 +24,7 @@ const SettingsScreen = lazyNamed(
   () => import('./features/settings/SettingsScreen.tsx'),
   'SettingsScreen',
 );
-const FoodScreen = lazyNamed(() => import('./features/food/FoodScreen.tsx'), 'FoodScreen');
+const FoodScreen = lazyNamed(() => import('./features/food/ai.tsx'), 'FoodWithAi');
 const ProgressScreen = lazyNamed(
   () => import('./features/progress/ProgressScreen.tsx'),
   'ProgressScreen',
