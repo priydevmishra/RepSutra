@@ -101,9 +101,6 @@ export function AuthScreen({ linkError = null }: { linkError?: string | null }) 
             <p className="mb-4 text-body">
               Enter the 6-digit code sent to <span className="font-semibold">{email}</span>.
             </p>
-            <p className="mb-4 text-caption text-muted">
-              Got a sign-in link instead? Open it in this browser and you'll be signed in.
-            </p>
             <div className="flex justify-between gap-2" role="group" aria-label="6-digit code">
               {code.map((d, i) => (
                 <input
