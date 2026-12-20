@@ -5,16 +5,19 @@ import { Button } from '../../ui/Button.tsx';
 import { Screen } from '../../ui/Screen.tsx';
 
 /**
- * Email → 6-digit code. If the email holds a sign-in link instead (Supabase's default
- * template), opening it signs in too: App reads the token from the URL.
+ * Email → one-time code. Supabase's code length is a project setting (6–10, default 8 on new
+ * projects), so the field accepts 6–8 digits rather than assuming one length.
  */
+const MIN_CODE = 6;
+const MAX_CODE = 8;
+
 export function AuthScreen({ linkError = null }: { linkError?: string | null }) {
   const [email, setEmail] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');
-  const [code, setCode] = useState<string[]>(Array(6).fill(''));
+  const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(linkError);
-  const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  const input = useRef<HTMLInputElement | null>(null);
 
   const send = async () => {
     setBusy(true);
@@ -25,43 +28,32 @@ export function AuthScreen({ linkError = null }: { linkError?: string | null }) 
     setBusy(false);
     if (error) setError(error.message);
     else {
+      setCode('');
       setStep('code');
-      setTimeout(() => inputs.current[0]?.focus(), 50);
+      setTimeout(() => input.current?.focus(), 50);
     }
   };
 
-  const verify = async (digits: string[]) => {
-    const token = digits.join('');
-    if (token.length !== 6) return;
+  const verify = async (token: string) => {
+    if (token.length < MIN_CODE || busy) return;
     setBusy(true);
     setError(null);
     const { error } = await (await auth()).verifyOtp({ email: email.trim(), token, type: 'email' });
     setBusy(false);
     if (error) {
       setError('That code did not work. Check it and try again.');
-      setCode(Array(6).fill(''));
-      inputs.current[0]?.focus();
+      setCode('');
+      input.current?.focus();
     }
   };
 
-  const setDigit = (i: number, value: string) => {
-    const clean = value.replace(/\D/g, '');
-    if (clean.length > 1) {
-      // Paste of the whole code.
-      const next = clean
-        .slice(0, 6)
-        .padEnd(6, ' ')
-        .split('')
-        .map((d) => d.trim());
-      setCode(next);
-      inputs.current[Math.min(clean.length, 5)]?.focus();
-      void verify(next);
-      return;
-    }
-    const next = code.map((d, k) => (k === i ? clean : d));
-    setCode(next);
-    if (clean && i < 5) inputs.current[i + 1]?.focus();
-    if (next.every((d) => d)) void verify(next);
+  const onCode = (value: string) => {
+    const clean = value.replace(/\D/g, '').slice(0, MAX_CODE);
+    const pasted = clean.length - code.length > 1;
+    setCode(clean);
+    // Typing can't tell a finished 6-digit code from the start of an 8-digit one, so only
+    // auto-submit on paste/autofill or at the maximum length; otherwise wait for Continue.
+    if ((pasted && clean.length >= MIN_CODE) || clean.length === MAX_CODE) void verify(clean);
   };
 
   const validEmail = /^\S+@\S+\.\S+$/.test(email.trim());
@@ -74,7 +66,7 @@ export function AuthScreen({ linkError = null }: { linkError?: string | null }) 
             {busy ? 'Sending…' : 'Send code'}
           </Button>
         ) : (
-          <Button full disabled={busy || code.some((d) => !d)} onClick={() => verify(code)}>
+          <Button full disabled={busy || code.length < MIN_CODE} onClick={() => verify(code)}>
             {busy ? 'Checking…' : 'Continue'}
           </Button>
         )
@@ -99,27 +91,20 @@ export function AuthScreen({ linkError = null }: { linkError?: string | null }) 
         ) : (
           <div>
             <p className="mb-4 text-body">
-              Enter the 6-digit code sent to <span className="font-semibold">{email}</span>.
+              Enter the code sent to <span className="font-semibold">{email}</span>.
             </p>
-            <div className="flex justify-between gap-2" role="group" aria-label="6-digit code">
-              {code.map((d, i) => (
-                <input
-                  key={i}
-                  ref={(el) => {
-                    inputs.current[i] = el;
-                  }}
-                  aria-label={`Digit ${i + 1}`}
-                  inputMode="numeric"
-                  autoComplete={i === 0 ? 'one-time-code' : 'off'}
-                  className="num h-14 w-12 rounded-btn border border-line-strong bg-card text-center text-section font-semibold"
-                  value={d}
-                  onChange={(e) => setDigit(i, e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Backspace' && !d && i > 0) inputs.current[i - 1]?.focus();
-                  }}
-                />
-              ))}
-            </div>
+            <input
+              ref={input}
+              aria-label="Sign-in code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={MAX_CODE}
+              placeholder="Code"
+              className="num h-14 w-full rounded-btn border border-line-strong bg-card text-center text-section font-semibold tracking-[0.4em]"
+              value={code}
+              onChange={(e) => onCode(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && void verify(code)}
+            />
             <button
               type="button"
               className="mt-4 min-h-12 text-caption text-accent"
