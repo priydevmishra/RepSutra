@@ -22,6 +22,9 @@
   --glass: rgb(244 245 247 / 0.78);
   --stage-1: #ffffff;
   --stage-2: #e7eaee;
+  --accent-grad: linear-gradient(180deg, #12937e 0%, #0b7a69 100%);
+  --glow: rgb(11 122 105 / 0.1);
+  --sheen: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 60%);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -45,6 +48,9 @@
     --glass: rgb(9 11 14 / 0.72);
     --stage-1: #262b33;
     --stage-2: #101318;
+    --accent-grad: linear-gradient(180deg, #4fe0c3 0%, #22b89b 100%);
+    --glow: rgb(52 209 178 / 0.13);
+    --sheen: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 55%);
     color-scheme: dark;
   }
 }
@@ -68,6 +74,9 @@
   --glass: rgb(9 11 14 / 0.72);
   --stage-1: #262b33;
   --stage-2: #101318;
+  --accent-grad: linear-gradient(180deg, #4fe0c3 0%, #22b89b 100%);
+  --glow: rgb(52 209 178 / 0.13);
+  --sheen: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 55%);
   color-scheme: dark;
 }
 
@@ -86,8 +95,8 @@
   --color-warn: var(--warn);
   --color-critical: var(--critical);
   --font-sans:
-    'Segoe UI Variable Text', 'Segoe UI Variable', system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+    'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI Variable', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --text-overline: 11px;
   --text-overline--line-height: 16px;
   --text-overline--letter-spacing: 0.08em;
@@ -119,7 +128,10 @@ body,
 }
 body {
   margin: 0;
-  background: var(--bg);
+  /* A faint accent glow at the top of every screen; scrolls away with the content. */
+  background:
+    radial-gradient(120% 340px at 50% -120px, var(--glow), transparent 75%) no-repeat,
+    var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -129,12 +141,17 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+  font-feature-settings: 'cv11', 'ss03';
+  letter-spacing: -0.006em;
 }
 h1,
 h2,
 h3 {
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 .num {
   font-variant-numeric: tabular-nums;
@@ -275,4 +292,57 @@ dialog.sheet::backdrop {
   50% {
     opacity: 0.55;
   }
+}
+
+/* Primary action: soft vertical gradient over the accent, with an inner top highlight. */
+.btn-primary {
+  background-color: var(--accent);
+  background-image: var(--accent-grad);
+}
+
+/* Cards: a faint top sheen so surfaces read as lit, not flat. */
+.card-sheen {
+  background-image: var(--sheen);
+}
+
+/* iOS-style toggle for on/off settings. Use on <input type="checkbox" role="switch">. */
+input.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+input.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 2px 6px rgb(0 0 0 / 0.15);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+input.switch:checked {
+  background: var(--accent);
+  border-color: transparent;
+}
+input.switch:checked::after {
+  transform: translateX(20px);
+}
+input.switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

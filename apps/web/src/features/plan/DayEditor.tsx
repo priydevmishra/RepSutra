@@ -142,7 +142,8 @@ export function DayEditor({ weekday }: { weekday: number }) {
           <span className="text-body font-semibold">Rest day</span>
           <input
             type="checkbox"
-            className="h-6 w-6 accent-[var(--accent)]"
+            role="switch"
+            className="switch"
             checked={draft.isRestDay}
             onChange={(e) => change({ isRestDay: e.target.checked })}
           />

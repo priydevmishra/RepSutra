@@ -4,7 +4,7 @@ import { cx } from './cx.ts';
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent shadow-accent',
+  primary: 'btn-primary text-on-accent shadow-accent',
   secondary: 'bg-card text-fg border border-line-strong shadow-card',
   ghost: 'bg-transparent text-fg',
   danger: 'bg-card text-critical border border-line-strong',

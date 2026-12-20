@@ -39,7 +39,15 @@ interface Form {
   prefs: ReminderPrefs;
 }
 
-const STEPS = ['About you', 'Goal', 'Your day', 'Your gym', 'Your split', 'Reminders'];
+const STEPS = ['About you', 'Your goal', 'Your day', 'Your gym', 'Your split', 'Reminders'];
+const SUBTITLES = [
+  'A few basics so your calorie and protein targets fit you.',
+  'Pick what you are training for. You can change it any time.',
+  'Your rhythm decides when we nudge you to train, eat and rest.',
+  "Tell us what's on the floor. We'll only plan what you can do.",
+  'Choose how your week is structured. Every day stays editable.',
+  'Gentle, well-timed nudges. Turn off anything you don’t need.',
+];
 const ACTIVITY = [
   { v: 'sedentary', l: 'Mostly sitting', d: 'Desk job, little walking' },
   { v: 'light', l: 'Lightly active', d: 'Some walking, 1–3 workouts a week' },
@@ -85,7 +93,6 @@ export function Onboarding() {
   const finish = useMutation({
     mutationFn: async () => {
       savePrefs(f.prefs);
-      if (Object.values(f.prefs).some(Boolean)) await requestPermission().catch(() => false);
       await api('/me', {
         method: 'PUT',
         body: {
@@ -129,6 +136,8 @@ export function Onboarding() {
         body: { gymId: gym.id, splitId: f.splitId },
       });
       await api('/me', { method: 'PUT', body: { onboarded: true } });
+      // Ask last, so a permission prompt that never answers can't hold up saving the profile.
+      if (Object.values(f.prefs).some(Boolean)) await requestPermission();
     },
     onSuccess: () => queryClient.invalidateQueries(),
     onError: (e) => toast((e as Error).message || 'Could not save. Check your connection.'),
@@ -155,24 +164,31 @@ export function Onboarding() {
 
   return (
     <>
-      <div className="safe-top glass sticky top-0 z-10 px-4 pt-3">
-        <div className="mb-2 flex justify-between text-caption text-muted">
-          <span>{STEPS[step]}</span>
-          <span className="num">
-            {step + 1} / {STEPS.length}
-          </span>
-        </div>
-        <div
-          className="h-1 rounded-full bg-surface"
-          role="progressbar"
-          aria-valuemin={1}
-          aria-valuemax={6}
-          aria-valuenow={step + 1}
-        >
+      <div className="safe-top glass sticky top-0 z-10 border-b border-line">
+        <div className="mx-auto max-w-xl px-4 pt-3 pb-3">
+          <div className="mb-2.5 flex items-center justify-between">
+            <span className="text-overline font-semibold text-accent uppercase">
+              Step {step + 1} of {STEPS.length}
+            </span>
+            <span className="text-caption text-muted">{STEPS[step]}</span>
+          </div>
           <div
-            className="h-1 rounded-full bg-accent"
-            style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
-          />
+            className="flex gap-1.5"
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={STEPS.length}
+            aria-valuenow={step + 1}
+          >
+            {STEPS.map((s, i) => (
+              <div
+                key={s}
+                className={cx(
+                  'h-1 flex-1 rounded-full transition-colors duration-300',
+                  i <= step ? 'bg-accent' : 'bg-surface',
+                )}
+              />
+            ))}
+          </div>
         </div>
       </div>
       <Screen
@@ -188,12 +204,15 @@ export function Onboarding() {
               disabled={!valid || finish.isPending}
               onClick={() => (last ? finish.mutate() : setStep(step + 1))}
             >
-              {last ? (finish.isPending ? 'Setting up…' : 'Finish') : 'Next'}
+              {last ? (finish.isPending ? 'Building your plan…' : 'Start training') : 'Continue'}
             </Button>
           </div>
         }
       >
-        <h1 className="mb-4 text-section font-semibold">{STEPS[step]}</h1>
+        <header className="fade-in mb-6" key={step}>
+          <h1 className="text-section font-bold">{STEPS[step]}</h1>
+          <p className="mt-1.5 text-body text-muted">{SUBTITLES[step]}</p>
+        </header>
 
         {step === 0 && (
           <div className="flex flex-col gap-4">
@@ -406,14 +425,15 @@ export function Onboarding() {
                 <span>{label}</span>
                 <input
                   type="checkbox"
-                  className="h-6 w-6 accent-[var(--accent)]"
+                  role="switch"
+                  className="switch"
                   checked={f.prefs[k]}
                   onChange={(e) => set('prefs', { ...f.prefs, [k]: e.target.checked })}
                 />
               </label>
             ))}
             <p className="mt-2 text-caption text-muted">
-              We'll ask for notification permission when you tap Finish.
+              We'll ask for notification permission after your plan is ready.
             </p>
             <p className="mt-4 text-caption text-muted">
               Calorie and macro numbers are estimates, not medical advice.

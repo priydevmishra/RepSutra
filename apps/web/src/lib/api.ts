@@ -18,16 +18,32 @@ export class OfflineError extends Error {
   }
 }
 
+/** Thrown when the server took too long to answer. Treated like being offline (kept queued). */
+export class TimeoutError extends OfflineError {
+  constructor() {
+    super();
+    this.message = 'The server took too long to answer. Check your connection and try again.';
+  }
+}
+
+const REQUEST_TIMEOUT_MS = 30_000;
+
 export async function api<T>(
   path: string,
   init: { method?: string; body?: unknown; signal?: AbortSignal } = {},
 ): Promise<T> {
   const token = await accessToken();
+  // A request on a bad mobile connection can hang for minutes; fail it so the UI can recover.
+  const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const signal =
+    init.signal && typeof AbortSignal.any === 'function'
+      ? AbortSignal.any([init.signal, timeout])
+      : (init.signal ?? timeout);
   let res: Response;
   try {
     res = await fetch(`${env.apiUrl}/v1${path}`, {
       method: init.method ?? 'GET',
-      signal: init.signal,
+      signal,
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(init.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
@@ -35,6 +51,7 @@ export async function api<T>(
       body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
     });
   } catch (e) {
+    if (timeout.aborted && !init.signal?.aborted) throw new TimeoutError();
     if ((e as Error).name === 'AbortError') throw e;
     throw new OfflineError();
   }

@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "send_metrics": false,
+  // Keep request logs and exceptions in the Cloudflare dashboard (Workers > Observability).
+  "observability": { "enabled": true },
   // 15-minute cron: Telegram reminders, weekly reports, Supabase keepalive (§12.3).
   "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {

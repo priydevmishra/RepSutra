@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Dumbbell } from 'lucide-react';
 import { APP_NAME } from '@repsutra/shared';
 import { auth } from '../../lib/supabase.ts';
 import { Button } from '../../ui/Button.tsx';
@@ -72,12 +73,19 @@ export function AuthScreen({ linkError = null }: { linkError?: string | null }) 
         )
       }
     >
-      <div className="safe-top pt-16">
-        <h1 className="text-big font-semibold">{APP_NAME}</h1>
-        <p className="mb-8 text-muted">Your gym plan, workouts and food in one place.</p>
+      <div className="safe-top pt-14">
+        <div className="fade-in mb-10">
+          <div className="btn-primary mb-6 flex h-14 w-14 items-center justify-center rounded-[18px] text-on-accent shadow-accent">
+            <Dumbbell size={28} strokeWidth={2.25} aria-hidden />
+          </div>
+          <h1 className="text-big font-bold">{APP_NAME}</h1>
+          <p className="mt-2 text-title font-normal text-muted">
+            Train with a plan. Eat with intent. Recover on time.
+          </p>
+        </div>
         {step === 'email' ? (
           <label className="block">
-            <span className="mb-2 block text-caption text-muted">Email</span>
+            <span className="mb-2 block text-caption font-semibold text-muted">Email</span>
             <input
               type="email"
               autoComplete="email"
@@ -86,12 +94,17 @@ export function AuthScreen({ linkError = null }: { linkError?: string | null }) 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && validEmail && send()}
+              placeholder="you@example.com"
             />
+            <span className="mt-3 block text-caption text-muted">
+              We'll email you a one-time code. No password to remember.
+            </span>
           </label>
         ) : (
           <div>
-            <p className="mb-4 text-body">
-              Enter the code sent to <span className="font-semibold">{email}</span>.
+            <h2 className="text-title font-semibold">Check your inbox</h2>
+            <p className="mt-1 mb-5 text-body text-muted">
+              Enter the code we sent to <span className="font-semibold text-fg">{email}</span>.
             </p>
             <input
               ref={input}
@@ -119,6 +132,9 @@ export function AuthScreen({ linkError = null }: { linkError?: string | null }) 
             {error}
           </p>
         )}
+        <p className="mt-16 text-center text-caption text-muted">
+          Designed and developed by Priydev Mishra
+        </p>
       </div>
     </Screen>
   );

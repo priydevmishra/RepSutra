@@ -136,7 +136,8 @@ export function SettingsScreen() {
               <span>{label}</span>
               <input
                 type="checkbox"
-                className="h-6 w-6 accent-[var(--accent)]"
+                role="switch"
+                className="switch"
                 checked={prefs[k]}
                 onChange={(e) => updatePrefs({ ...prefs, [k]: e.target.checked })}
               />
@@ -213,6 +214,21 @@ export function SettingsScreen() {
             }}
           />
         </Section>
+
+        <footer className="mt-10 mb-2 text-center">
+          <p className="text-caption text-muted">
+            Designed and developed by <span className="font-semibold text-fg">Priydev Mishra</span>
+          </p>
+          <p className="mt-1 text-caption text-muted">
+            Want to contribute?{' '}
+            <a
+              href="mailto:priydevmishra389@gmail.com"
+              className="font-semibold text-accent underline-offset-2 hover:underline"
+            >
+              priydevmishra389@gmail.com
+            </a>
+          </p>
+        </footer>
       </Screen>
 
       {me.data && profileOpen && (

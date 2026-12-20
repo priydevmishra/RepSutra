@@ -5,6 +5,7 @@ import { App } from './App.tsx';
 import { queryClient } from './lib/queries.ts';
 import { applyTheme } from './lib/theme.ts';
 import { isNative } from './lib/native.ts';
+import '@fontsource-variable/inter/wght.css';
 import './styles.css';
 
 applyTheme();

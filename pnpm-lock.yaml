@@ -90,6 +90,9 @@ importers:
       '@date-fns/tz':
         specifier: ^1.4.1
         version: 1.5.0
+      '@fontsource-variable/inter':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@repsutra/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -1021,6 +1024,9 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/inter@5.3.2':
+    resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
 
   '@hono/valibot-validator@0.6.3':
     resolution: {integrity: sha512-deqZCCvP4xrI0f+1otHc0ZoaQthWXJq8hzDFhRYYDfk+h7ErlNmFqMjImKlc7XH2GoeoTMVYzUYwCsprACSA+A==}
@@ -5014,6 +5020,8 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource-variable/inter@5.3.2': {}
 
   '@hono/valibot-validator@0.6.3(hono@5.0.3)(valibot@1.6.0(typescript@5.9.3))':
     dependencies:

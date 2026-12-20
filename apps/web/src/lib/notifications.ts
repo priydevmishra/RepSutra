@@ -41,7 +41,7 @@ async function plugin() {
   return (await import('@capacitor/local-notifications')).LocalNotifications;
 }
 
-export async function requestPermission(): Promise<boolean> {
+async function askPermission(): Promise<boolean> {
   if (!isNative()) {
     if (!('Notification' in window)) return false;
     return (await Notification.requestPermission()) === 'granted';
@@ -49,6 +49,17 @@ export async function requestPermission(): Promise<boolean> {
   const ln = await plugin();
   const s = await ln.requestPermissions();
   return s.display === 'granted';
+}
+
+/**
+ * Asks for notification permission. On some Android skins the plugin's promise never settles
+ * (no dialog shown, no answer), so give up after `timeoutMs` and treat it as not granted.
+ */
+export function requestPermission(timeoutMs = 15_000): Promise<boolean> {
+  return Promise.race([
+    askPermission().catch(() => false),
+    new Promise<boolean>((resolve) => setTimeout(() => resolve(false), timeoutMs)),
+  ]);
 }
 
 export interface PlannedNotification {
