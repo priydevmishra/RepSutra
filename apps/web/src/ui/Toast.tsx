@@ -27,7 +27,7 @@ export function ToastHost() {
       role="status"
       className="fade-in pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4"
     >
-      <div className="rounded-[10px] bg-fg px-4 py-3 text-body text-bg">{text}</div>
+      <div className="rounded-btn bg-fg px-4 py-3 text-body text-bg">{text}</div>
     </div>
   );
 }

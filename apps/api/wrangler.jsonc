@@ -8,9 +8,9 @@
   // 15-minute cron: Telegram reminders, weekly reports, Supabase keepalive (§12.3).
   "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
-    "SUPABASE_URL": "https://YOUR-PROJECT.supabase.co",
-    "SUPABASE_ANON_KEY": "",
-    "ALLOWED_ORIGINS": "https://repsutra.com,https://localhost,capacitor://localhost,http://localhost:5173",
+    "SUPABASE_URL": "https://fxqwygnobetozxerexro.supabase.co",
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ4cXd5Z25vYmV0b3p4ZXJleHJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2OTc1MzksImV4cCI6MjExMzI3MzUzOX0.SgHW95HlBvDwvAS8pGNXNUivfSZ6TN40JCnUfNMZPQg",
+    "ALLOWED_ORIGINS": "https://repsutra.pages.dev,https://repsutra.com,https://localhost,capacitor://localhost,http://localhost:5173",
     "LATEST_VERSION_CODE": "1",
     "LATEST_VERSION_NAME": "0.1.0",
     "LATEST_APK_URL": "",

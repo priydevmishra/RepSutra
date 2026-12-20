@@ -12,8 +12,8 @@ export function Screen(p: {
     <>
       <main
         className={cx(
-          'mx-auto w-full max-w-xl px-4 pt-4',
-          p.nav ? 'pb-28' : p.footer ? 'pb-32' : 'pb-8',
+          'mx-auto w-full max-w-xl px-4 pt-5',
+          p.nav ? 'pb-32' : p.footer ? 'pb-36' : 'pb-10',
           p.className,
         )}
       >
@@ -22,8 +22,8 @@ export function Screen(p: {
       {p.footer && (
         <div
           className={cx(
-            'safe-bottom fixed inset-x-0 z-20 border-t border-line bg-bg',
-            p.nav ? 'bottom-14' : 'bottom-0',
+            'safe-bottom glass fixed inset-x-0 z-20 border-t border-line',
+            p.nav ? 'bottom-16' : 'bottom-0',
           )}
         >
           <div className="mx-auto max-w-xl px-4 py-3">{p.footer}</div>

@@ -11,6 +11,8 @@ export interface Env {
   LATEST_APK_URL: string;
   LATEST_NOTES?: string;
   AI_DAILY_LIMIT?: string;
+  /** Requests per minute per IP. Defaults to 120. */
+  RATE_LIMIT_PER_MIN?: string;
   XAI_API_KEY?: string;
   XAI_MODEL?: string;
   TG_BOT_TOKEN?: string;

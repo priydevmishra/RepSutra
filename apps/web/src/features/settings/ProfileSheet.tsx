@@ -7,7 +7,7 @@ import { Chip } from '../../ui/Chip.tsx';
 import { Sheet } from '../../ui/Sheet.tsx';
 import { toast } from '../../ui/Toast.tsx';
 
-const field = 'h-12 w-full rounded-[10px] border border-line bg-bg px-3';
+const field = 'h-12 w-full rounded-btn border border-line-strong bg-card px-3';
 
 /** Profile, body stats, goal and a manual calorie override. */
 export function ProfileSheet({

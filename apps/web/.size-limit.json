@@ -7,8 +7,15 @@
     "running": false
   },
   {
-    "name": "3D viewer chunk (three)",
-    "path": "dist/assets/Equipment3D-*.js",
+    "name": "3D viewer (three + viewer)",
+    "path": ["dist/assets/three-*.js", "dist/assets/Equipment3D-*.js"],
+    "limit": "220 KB",
+    "gzip": true,
+    "running": false
+  },
+  {
+    "name": "3D exercise demo (three + figure)",
+    "path": ["dist/assets/three-*.js", "dist/assets/HumanDemo3D-*.js"],
     "limit": "220 KB",
     "gzip": true,
     "running": false

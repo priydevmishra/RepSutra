@@ -1,67 +1,115 @@
 @import 'tailwindcss';
 
-/* Design tokens (§6.1). Theme follows the system; [data-theme] overrides it. */
+/* Design tokens (§6.1, refined in DECISIONS.md "Premium visual refresh").
+   Theme follows the system; [data-theme] overrides it. Neutral palette, one accent. */
 :root {
-  --bg: #ffffff;
-  --surface: #f5f6f8;
-  --border: #e3e6ea;
-  --text: #111418;
-  --muted: #5b6470;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --surface: #eceef2;
+  --border: rgb(15 23 42 / 0.08);
+  --border-strong: rgb(15 23 42 / 0.14);
+  --text: #0d1117;
+  --muted: #5f6774;
   --accent: #0b7a69;
+  --accent-soft: rgb(11 122 105 / 0.1);
   --on-accent: #ffffff;
   --good: #15803d;
   --warn: #b45309;
   --critical: #b91c1c;
+  --elev-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 2px 8px -2px rgb(15 23 42 / 0.06);
+  --elev-raised: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -8px rgb(15 23 42 / 0.16);
+  --elev-accent: 0 1px 0 rgb(255 255 255 / 0.18) inset, 0 6px 16px -6px rgb(11 122 105 / 0.55);
+  --glass: rgb(244 245 247 / 0.78);
+  --stage-1: #ffffff;
+  --stage-2: #e7eaee;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0e1114;
-    --surface: #171b20;
-    --border: #262c33;
-    --text: #e9edf1;
-    --muted: #9aa4ae;
-    --accent: #2bc4a9;
-    --on-accent: #06231e;
+    --bg: #090b0e;
+    --card: #111419;
+    --surface: #181c22;
+    --border: rgb(255 255 255 / 0.07);
+    --border-strong: rgb(255 255 255 / 0.13);
+    --text: #eef1f4;
+    --muted: #8d96a3;
+    --accent: #34d1b2;
+    --accent-soft: rgb(52 209 178 / 0.12);
+    --on-accent: #04201b;
     --good: #4ade80;
     --warn: #fbbf24;
     --critical: #f87171;
+    --elev-card: 0 1px 0 rgb(255 255 255 / 0.035) inset, 0 1px 2px rgb(0 0 0 / 0.5);
+    --elev-raised: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 12px 32px -12px rgb(0 0 0 / 0.8);
+    --elev-accent: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 8px 20px -8px rgb(52 209 178 / 0.45);
+    --glass: rgb(9 11 14 / 0.72);
+    --stage-1: #262b33;
+    --stage-2: #101318;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #0e1114;
-  --surface: #171b20;
-  --border: #262c33;
-  --text: #e9edf1;
-  --muted: #9aa4ae;
-  --accent: #2bc4a9;
-  --on-accent: #06231e;
+  --bg: #090b0e;
+  --card: #111419;
+  --surface: #181c22;
+  --border: rgb(255 255 255 / 0.07);
+  --border-strong: rgb(255 255 255 / 0.13);
+  --text: #eef1f4;
+  --muted: #8d96a3;
+  --accent: #34d1b2;
+  --accent-soft: rgb(52 209 178 / 0.12);
+  --on-accent: #04201b;
   --good: #4ade80;
   --warn: #fbbf24;
   --critical: #f87171;
+  --elev-card: 0 1px 0 rgb(255 255 255 / 0.035) inset, 0 1px 2px rgb(0 0 0 / 0.5);
+  --elev-raised: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 12px 32px -12px rgb(0 0 0 / 0.8);
+  --elev-accent: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 8px 20px -8px rgb(52 209 178 / 0.45);
+  --glass: rgb(9 11 14 / 0.72);
+  --stage-1: #262b33;
+  --stage-2: #101318;
   color-scheme: dark;
 }
 
 @theme {
   --color-bg: var(--bg);
+  --color-card: var(--card);
   --color-surface: var(--surface);
   --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
   --color-fg: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-critical: var(--critical);
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI Variable', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --text-overline: 11px;
+  --text-overline--line-height: 16px;
+  --text-overline--letter-spacing: 0.08em;
   --text-caption: 13px;
+  --text-caption--line-height: 18px;
   --text-body: 15px;
+  --text-body--line-height: 22px;
   --text-title: 17px;
-  --text-section: 22px;
-  --text-big: 34px;
-  --radius-card: 12px;
-  --radius-btn: 10px;
+  --text-title--line-height: 24px;
+  --text-title--letter-spacing: -0.01em;
+  --text-section: 24px;
+  --text-section--line-height: 30px;
+  --text-section--letter-spacing: -0.02em;
+  --text-big: 40px;
+  --text-big--line-height: 44px;
+  --text-big--letter-spacing: -0.035em;
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --radius-inner: 12px;
+  --shadow-card: var(--elev-card);
+  --shadow-raised: var(--elev-raised);
+  --shadow-accent: var(--elev-accent);
 }
 
 html,
@@ -75,18 +123,88 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }
+h1,
+h2,
+h3 {
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
 .num {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum', 'ss01';
 }
 .safe-top {
   padding-top: env(safe-area-inset-top);
 }
 .safe-bottom {
   padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+@layer base {
+  /* Form fields: calm inset look with a soft accent focus ring. */
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select,
+  textarea {
+    background-color: var(--card);
+    border-color: var(--border-strong);
+    color: var(--text);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  :where(button, a, [role='tab']):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Frosted chrome for the top bar, bottom nav and pinned footers. */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+}
+
+/* Studio backdrop behind equipment renders. */
+.stage {
+  background: radial-gradient(120% 90% at 50% 30%, var(--stage-1) 0%, var(--stage-2) 100%);
+}
+
+/* Press feedback: a tiny scale, transform only. */
+@media (prefers-reduced-motion: no-preference) {
+  .pressable {
+    transition:
+      transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 150ms ease,
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .pressable:active {
+    transform: scale(0.98);
+  }
 }
 
 /* Bottom sheet built on <dialog>. */
@@ -97,20 +215,24 @@ dialog.sheet {
   max-height: 90dvh;
   border: 0;
   padding: 0;
-  border-radius: 16px 16px 0 0;
-  background: var(--bg);
+  border-radius: 24px 24px 0 0;
+  background: var(--card);
   color: var(--text);
-  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.18);
+  box-shadow:
+    0 -1px 0 var(--border),
+    0 -16px 48px rgb(0 0 0 / 0.22);
 }
 dialog.sheet::backdrop {
-  background: rgb(0 0 0 / 0.4);
+  background: rgb(5 8 12 / 0.45);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog.sheet[open] {
-    animation: sheet-in 180ms ease-out;
+    animation: sheet-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .fade-in {
-    animation: fade-in 150ms ease-out;
+    animation: fade-in 180ms ease-out;
   }
 }
 @keyframes sheet-in {
@@ -142,7 +264,7 @@ dialog.sheet::backdrop {
 
 .skeleton {
   background: var(--surface);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
 }
 @media (prefers-reduced-motion: no-preference) {
   .skeleton {

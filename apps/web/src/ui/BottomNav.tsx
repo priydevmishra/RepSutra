@@ -1,9 +1,10 @@
-import { CalendarDays, House, LineChart, Utensils } from 'lucide-react';
+import { CalendarDays, Dumbbell, House, LineChart, Utensils } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { cx } from './cx.ts';
 
 const tabs = [
   { href: '/', label: 'Today', Icon: House },
+  { href: '/session', label: 'Session', Icon: Dumbbell },
   { href: '/plan', label: 'Plan', Icon: CalendarDays },
   { href: '/food', label: 'Food', Icon: Utensils },
   { href: '/progress', label: 'Progress', Icon: LineChart },
@@ -13,10 +14,10 @@ export function BottomNav() {
   const [loc] = useLocation();
   return (
     <nav
-      className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg"
+      className="safe-bottom glass fixed inset-x-0 bottom-0 z-20 border-t border-line"
       aria-label="Main"
     >
-      <ul className="flex">
+      <ul className="mx-auto flex max-w-xl px-2">
         {tabs.map(({ href, label, Icon }) => {
           const active = href === '/' ? loc === '/' : loc.startsWith(href);
           return (
@@ -25,11 +26,18 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={cx(
-                  'flex min-h-14 flex-col items-center justify-center gap-0.5 text-caption',
-                  active ? 'text-accent' : 'text-muted',
+                  'group flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold tracking-[0.01em]',
+                  active ? 'text-fg' : 'text-muted',
                 )}
               >
-                <Icon size={20} strokeWidth={1.75} aria-hidden />
+                <span
+                  className={cx(
+                    'flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-150',
+                    active ? 'bg-accent-soft text-accent' : 'group-active:bg-surface',
+                  )}
+                >
+                  <Icon size={20} strokeWidth={active ? 2 : 1.75} aria-hidden />
+                </span>
                 {label}
               </Link>
             </li>

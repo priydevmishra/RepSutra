@@ -19,7 +19,7 @@ export function ProgressRing({
         cy={size / 2}
         r={r}
         fill="none"
-        stroke="var(--border)"
+        stroke="var(--surface)"
         strokeWidth={stroke}
       />
       <circle

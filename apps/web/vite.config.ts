@@ -34,6 +34,14 @@ export default defineConfig(({ mode }) => ({
     target: 'es2022',
     cssCodeSplit: true,
     modulePreload: { polyfill: false },
+    rollupOptions: {
+      output: {
+        // Name the 3D chunk shared by the equipment viewer and the exercise demo (stage.ts plus
+        // the three.js it pulls in) so the size checks can find it.
+        manualChunks: (id: string) =>
+          id.includes('/features/equipment/stage.ts') ? 'three' : undefined,
+      },
+    },
   },
   test: {
     environment: 'jsdom',

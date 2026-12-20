@@ -40,7 +40,7 @@ export function CustomExerciseSheet({ open, onClose }: { open: boolean; onClose:
         <input
           aria-label="Exercise name"
           placeholder="Name"
-          className="h-12 w-full rounded-[10px] border border-line bg-bg px-3"
+          className="h-12 w-full rounded-btn border border-line-strong bg-card px-3"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />

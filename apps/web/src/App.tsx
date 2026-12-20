@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isConfigured } from './lib/env.ts';
-import { auth, hasStoredSession, type Session } from './lib/supabase.ts';
+import { auth, consumeAuthRedirect, hasStoredSession, type Session } from './lib/supabase.ts';
 import { fireResume, initNative, onResume } from './lib/native.ts';
 import { startSync } from './lib/sync.ts';
 import { useMe } from './lib/queries.ts';
@@ -26,13 +26,16 @@ export function App() {
 
 function AuthGate() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [linkError, setLinkError] = useState<string | null>(null);
 
   useEffect(() => {
     let unsubscribe = () => {};
-    void auth().then((a) => {
-      void a.getSession().then(({ data }) => setSession(data.session));
+    void auth().then(async (a) => {
       const { data } = a.onAuthStateChange((_e, s) => setSession(s));
       unsubscribe = () => data.subscription.unsubscribe();
+      setLinkError(await consumeAuthRedirect());
+      const current = await a.getSession();
+      setSession(current.data.session);
     });
     void initNative(fireResume);
     startSync(onResume);
@@ -42,7 +45,7 @@ function AuthGate() {
 
   if (session === undefined)
     return hasStoredSession() ? <Skeleton className="p-4" lines={4} /> : null;
-  if (!session) return <AuthScreen />;
+  if (!session) return <AuthScreen linkError={linkError} />;
   return <SignedIn />;
 }
 

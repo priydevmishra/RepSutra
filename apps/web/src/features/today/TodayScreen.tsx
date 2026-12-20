@@ -76,7 +76,7 @@ export function TodayScreen() {
             href={update.data.apkUrl}
             target="_blank"
             rel="noreferrer"
-            className="mb-4 flex min-h-12 items-center gap-2 rounded-[12px] border border-line px-4 text-body"
+            className="mb-4 flex min-h-12 items-center gap-2 rounded-card border border-line bg-card shadow-card px-4 text-body"
           >
             <Download size={20} strokeWidth={1.75} className="text-accent" aria-hidden />
             <span className="flex-1">Update available · {update.data.versionName}</span>
@@ -142,6 +142,12 @@ export function TodayScreen() {
                 >
                   Start workout
                 </Button>
+                <Link
+                  href="/session"
+                  className="mt-3 flex min-h-11 items-center justify-center text-caption font-semibold text-accent"
+                >
+                  See machines and how-to demos
+                </Link>
               </>
             )}
           </Card>
@@ -223,7 +229,7 @@ function ReportReady() {
     <button
       type="button"
       onClick={() => navigate(`/progress/report/${latest.weekStart}`)}
-      className="mb-4 flex min-h-12 w-full items-center gap-2 rounded-[12px] border border-line px-4 text-left text-body"
+      className="mb-4 flex min-h-12 w-full items-center gap-2 rounded-card border border-line bg-card shadow-card px-4 text-left text-body"
     >
       <FileText size={20} strokeWidth={1.75} className="text-accent" aria-hidden />
       <span className="flex-1">Weekly report ready · {reportRange(latest.weekStart)}</span>

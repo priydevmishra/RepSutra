@@ -85,7 +85,7 @@ export function TelegramSection({ channel, prefs }: { channel: Channel; prefs: R
             href={code.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] bg-accent px-4 text-body font-semibold text-on-accent"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-btn bg-accent px-4 text-body font-semibold text-on-accent"
           >
             Open Telegram
           </a>

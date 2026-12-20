@@ -49,7 +49,7 @@ function EstimatePanel({ onItems }: { onItems: (items: FoodItem[], text: string)
         placeholder="What did you eat? e.g. 2 roti, 1 katori dal, curd"
         maxLength={AI_TEXT_MAX}
         rows={2}
-        className="w-full rounded-[10px] border border-line bg-bg p-3 text-body"
+        className="w-full rounded-btn border border-line-strong bg-card p-3 text-body"
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
@@ -81,7 +81,7 @@ function MealList({
   return (
     <ul className="flex flex-col gap-3">
       {meals.map((m) => (
-        <li key={m.slot} className="rounded-[12px] border border-line p-3">
+        <li key={m.slot} className="rounded-card border border-line bg-card shadow-card p-3">
           <div className="mb-1 flex justify-between">
             <span className="font-semibold">{slotLabel(m.slot)}</span>
             <span className="num text-caption text-muted">

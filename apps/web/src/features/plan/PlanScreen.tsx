@@ -89,7 +89,7 @@ export function PlanScreen() {
         ) : plan.isPending ? (
           <Skeleton lines={7} />
         ) : (
-          <ul className="divide-y divide-line rounded-[12px] border border-line px-4">
+          <ul className="divide-y divide-line rounded-card border border-line bg-card shadow-card px-4">
             {(plan.data ?? []).map((t) => (
               <li key={t.id}>
                 <ListRow

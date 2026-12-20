@@ -106,7 +106,7 @@ export function ShareSplitSheet(p: {
             placeholder="ABC234"
             aria-label="Share code"
             autoCapitalize="characters"
-            className="num min-h-12 rounded-[10px] border border-line bg-bg px-4 text-center text-title tracking-[0.2em]"
+            className="num min-h-12 rounded-btn border border-line-strong bg-card px-4 text-center text-title tracking-[0.2em]"
           />
           <Button full disabled={busy || input.length !== 6} onClick={() => void doImport()}>
             Import

@@ -13,6 +13,10 @@ const EquipmentScreen = lazyNamed(
   () => import('./features/equipment/EquipmentScreen.tsx'),
   'EquipmentScreen',
 );
+const SessionScreen = lazyNamed(
+  () => import('./features/session/SessionScreen.tsx'),
+  'SessionScreen',
+);
 const WorkoutScreen = lazyNamed(
   () => import('./features/workout/WorkoutScreen.tsx'),
   'WorkoutScreen',
@@ -54,6 +58,7 @@ export function AppRoutes() {
         <Route path="/plan" component={PlanScreen} />
         <Route path="/plan/:weekday">{(p) => <DayEditor weekday={Number(p.weekday)} />}</Route>
         <Route path="/equipment" component={EquipmentScreen} />
+        <Route path="/session" component={SessionScreen} />
         <Route path="/workout/done" component={SummaryScreen} />
         <Route path="/workout/:sessionId" component={WorkoutScreen} />
         <Route path="/food">{() => <FoodScreen />}</Route>

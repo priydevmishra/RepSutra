@@ -103,6 +103,8 @@ export function WorkoutScreen() {
               exerciseId={item.exerciseId}
               frames={item.mediaFrames}
               muscle={item.primaryMuscles[0]}
+              name={item.name}
+              primary={item.primaryMuscles}
             />
           </button>
           <div className="px-4 pt-4">
@@ -140,8 +142,8 @@ export function WorkoutScreen() {
                 <li
                   key={s.id}
                   className={cx(
-                    'rounded-[12px] border p-3',
-                    s.done ? 'border-accent' : 'border-line',
+                    'rounded-card border bg-card p-3 shadow-card',
+                    s.done ? 'border-accent ring-1 ring-accent' : 'border-line',
                   )}
                 >
                   <div className="mb-2 flex items-center justify-between text-caption text-muted">
@@ -194,7 +196,7 @@ export function WorkoutScreen() {
         </main>
       )}
 
-      <div className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg">
+      <div className="safe-bottom glass fixed inset-x-0 bottom-0 z-20 border-t border-line">
         <div className="mx-auto flex max-w-xl gap-3 px-4 py-3">
           <Button variant="secondary" onClick={() => setSwapping(true)} disabled={!item}>
             <Repeat size={20} strokeWidth={1.75} /> Swap

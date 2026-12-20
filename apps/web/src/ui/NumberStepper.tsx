@@ -42,7 +42,7 @@ export function NumberStepper(p: {
   useEffect(() => stop, []);
 
   const btn =
-    'flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-surface text-fg active:opacity-70';
+    'flex h-12 w-12 shrink-0 items-center justify-center rounded-btn bg-surface text-fg active:opacity-70';
   return (
     <div className="flex items-center gap-1" role="group" aria-label={p.label}>
       <button
@@ -60,7 +60,7 @@ export function NumberStepper(p: {
       <input
         aria-label={p.label}
         inputMode="decimal"
-        className="num h-12 w-16 min-w-0 rounded-[10px] border border-line bg-bg text-center text-title font-semibold"
+        className="num h-12 w-16 min-w-0 rounded-btn border border-line-strong bg-card text-center text-title font-semibold"
         value={text}
         onChange={(e) => setText(e.target.value)}
         onFocus={(e) => e.target.select()}

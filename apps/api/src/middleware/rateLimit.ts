@@ -7,10 +7,14 @@ interface Bucket {
   at: number;
 }
 
-/** Simple per-isolate token bucket per IP (good enough for v1). */
-export const rateLimit = (perMinute = 120) => {
+/**
+ * Simple per-isolate token bucket per IP (good enough for v1).
+ * RATE_LIMIT_PER_MIN overrides the default, e.g. a high value in .dev.vars for local testing.
+ */
+export const rateLimit = (defaultPerMinute = 120) => {
   const buckets = new Map<string, Bucket>();
   return createMiddleware<AppEnv>(async (c, next) => {
+    const perMinute = Number(c.env?.RATE_LIMIT_PER_MIN) || defaultPerMinute;
     const ip = c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? 'local';
     const now = Date.now();
     const b = buckets.get(ip) ?? { tokens: perMinute, at: now };

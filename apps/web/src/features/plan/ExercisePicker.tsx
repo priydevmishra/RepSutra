@@ -32,7 +32,7 @@ export function ExercisePicker(p: {
         type="search"
         aria-label="Search exercises"
         placeholder="Search"
-        className="mb-3 h-12 w-full rounded-[10px] border border-line bg-bg px-3"
+        className="mb-3 h-12 w-full rounded-btn border border-line-strong bg-card px-3"
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />

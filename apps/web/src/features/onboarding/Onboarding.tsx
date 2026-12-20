@@ -47,7 +47,7 @@ const ACTIVITY = [
   { v: 'very', l: 'Very active', d: 'Physical job or 6–7 hard workouts a week' },
 ] as const;
 
-const field = 'h-12 w-full rounded-[10px] border border-line bg-bg px-3 text-body';
+const field = 'h-12 w-full rounded-btn border border-line-strong bg-card px-3 text-body';
 
 function Label({ text, children }: { text: string; children: React.ReactNode }) {
   return (
@@ -155,7 +155,7 @@ export function Onboarding() {
 
   return (
     <>
-      <div className="safe-top sticky top-0 z-10 bg-bg px-4 pt-3">
+      <div className="safe-top glass sticky top-0 z-10 px-4 pt-3">
         <div className="mb-2 flex justify-between text-caption text-muted">
           <span>{STEPS[step]}</span>
           <span className="num">
@@ -267,8 +267,8 @@ export function Onboarding() {
                   aria-pressed={f.activityLevel === a.v}
                   onClick={() => set('activityLevel', a.v)}
                   className={cx(
-                    'min-h-14 rounded-[12px] border px-4 py-2 text-left',
-                    f.activityLevel === a.v ? 'border-accent' : 'border-line',
+                    'pressable min-h-14 rounded-card border bg-card px-4 py-3 text-left shadow-card',
+                    f.activityLevel === a.v ? 'border-accent ring-1 ring-accent' : 'border-line',
                   )}
                 >
                   <span className="block font-semibold">{a.l}</span>
@@ -375,7 +375,7 @@ export function Onboarding() {
               ))}
             </div>
             {split && (
-              <ul className="divide-y divide-line rounded-[12px] border border-line px-4">
+              <ul className="divide-y divide-line rounded-card border border-line bg-card shadow-card px-4">
                 {split.days.map((d, i) => (
                   <li key={i} className="flex min-h-12 items-center justify-between gap-3">
                     <span className="w-10 text-caption text-muted">{WEEKDAYS[i]}</span>

@@ -34,9 +34,9 @@ export function Sheet(p: {
       }}
     >
       {p.open && (
-        <div className="safe-bottom px-4 pb-4 pt-2">
-          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" aria-hidden />
-          {p.title && <h2 className="mb-3 text-title font-semibold">{p.title}</h2>}
+        <div className="safe-bottom mx-auto max-w-xl px-5 pb-5 pt-2.5">
+          <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-line-strong" aria-hidden />
+          {p.title && <h2 className="mb-4 text-section font-semibold">{p.title}</h2>}
           {p.children}
         </div>
       )}

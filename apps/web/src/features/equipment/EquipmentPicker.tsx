@@ -1,4 +1,4 @@
-import { Box, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useState } from 'react';
 import type { Equipment, EquipmentCategory } from '@repsutra/shared';
 import { useAllExercises, useEquipment } from '../../lib/queries.ts';
@@ -71,33 +71,33 @@ export function EquipmentPicker(p: { selected: Set<string>; onChange: (s: Set<st
                     aria-pressed={on}
                     onClick={() => toggle(e.id)}
                     className={cx(
-                      'flex w-full flex-col gap-2 rounded-[12px] border p-2 text-left',
-                      on ? 'border-accent' : 'border-line',
+                      'pressable flex w-full flex-col gap-1 rounded-card border bg-card p-1.5 text-left shadow-card',
+                      on ? 'border-accent ring-1 ring-accent' : 'border-line',
                     )}
                   >
                     <EquipmentThumb item={e} />
-                    <span className="flex min-h-10 items-center gap-2 px-1 text-caption font-semibold">
+                    <span className="flex min-h-11 items-center gap-2 px-2 pb-0.5 text-caption font-semibold leading-tight">
                       <span className="flex-1">{e.name}</span>
-                      {on && (
-                        <Check
-                          size={20}
-                          strokeWidth={1.75}
-                          className="text-accent"
-                          aria-label="Selected"
-                        />
-                      )}
+                      <span
+                        className={cx(
+                          'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-150',
+                          on ? 'border-accent bg-accent text-on-accent' : 'border-line-strong',
+                        )}
+                      >
+                        {on && <Check size={13} strokeWidth={3} aria-label="Selected" />}
+                      </span>
                     </span>
                   </button>
-                  {e.modelUrl && (
-                    <button
-                      type="button"
-                      onClick={() => setViewing(e)}
-                      aria-label={`View ${e.name} in 3D`}
-                      className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full border border-line bg-bg text-caption font-semibold"
-                    >
-                      <Box size={20} strokeWidth={1.75} aria-hidden />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setViewing(e)}
+                    aria-label={`View ${e.name} in 3D`}
+                    className="pressable absolute right-1.5 top-1.5 flex h-12 w-12 items-center justify-center"
+                  >
+                    <span className="glass flex h-7 items-center rounded-full border border-line px-2.5 text-[11px] font-bold tracking-[0.04em] text-fg shadow-raised">
+                      3D
+                    </span>
+                  </button>
                 </li>
               );
             })}

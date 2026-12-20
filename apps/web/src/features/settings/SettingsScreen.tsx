@@ -33,7 +33,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mb-6">
       <h2 className="mb-1 text-caption font-semibold text-muted">{title}</h2>
-      <div className="divide-y divide-line rounded-[12px] border border-line px-4">{children}</div>
+      <div className="divide-y divide-line rounded-card border border-line bg-card shadow-card px-4">
+        {children}
+      </div>
     </section>
   );
 }
@@ -235,7 +237,7 @@ function TimesForm(p: {
   onSave: (v: { wakeTime: string; sleepTime: string; gymTime: string }) => void;
 }) {
   const [v, setV] = useState(p.initial);
-  const field = 'h-12 w-full rounded-[10px] border border-line bg-bg px-3';
+  const field = 'h-12 w-full rounded-btn border border-line-strong bg-card px-3';
   return (
     <div className="flex flex-col gap-3">
       {(

@@ -4,13 +4,16 @@ import { auth } from '../../lib/supabase.ts';
 import { Button } from '../../ui/Button.tsx';
 import { Screen } from '../../ui/Screen.tsx';
 
-/** Email → 6-digit code. No passwords, no deep links. */
-export function AuthScreen() {
+/**
+ * Email → 6-digit code. If the email holds a sign-in link instead (Supabase's default
+ * template), opening it signs in too: App reads the token from the URL.
+ */
+export function AuthScreen({ linkError = null }: { linkError?: string | null }) {
   const [email, setEmail] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [code, setCode] = useState<string[]>(Array(6).fill(''));
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(linkError);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
 
   const send = async () => {
@@ -87,7 +90,7 @@ export function AuthScreen() {
               type="email"
               autoComplete="email"
               inputMode="email"
-              className="h-12 w-full rounded-[10px] border border-line bg-bg px-3 text-body"
+              className="h-12 w-full rounded-btn border border-line-strong bg-card px-3 text-body"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && validEmail && send()}
@@ -97,6 +100,9 @@ export function AuthScreen() {
           <div>
             <p className="mb-4 text-body">
               Enter the 6-digit code sent to <span className="font-semibold">{email}</span>.
+            </p>
+            <p className="mb-4 text-caption text-muted">
+              Got a sign-in link instead? Open it in this browser and you'll be signed in.
             </p>
             <div className="flex justify-between gap-2" role="group" aria-label="6-digit code">
               {code.map((d, i) => (
@@ -108,7 +114,7 @@ export function AuthScreen() {
                   aria-label={`Digit ${i + 1}`}
                   inputMode="numeric"
                   autoComplete={i === 0 ? 'one-time-code' : 'off'}
-                  className="num h-14 w-12 rounded-[10px] border border-line bg-bg text-center text-section font-semibold"
+                  className="num h-14 w-12 rounded-btn border border-line-strong bg-card text-center text-section font-semibold"
                   value={d}
                   onChange={(e) => setDigit(i, e.target.value)}
                   onKeyDown={(e) => {

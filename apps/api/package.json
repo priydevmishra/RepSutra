@@ -8,7 +8,8 @@
     "deploy": "wrangler deploy",
     "build": "wrangler deploy --dry-run --outdir dist",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "signin-link": "node scripts/signin-link.mjs"
   },
   "dependencies": {
     "@hono/valibot-validator": "^0.6.3",

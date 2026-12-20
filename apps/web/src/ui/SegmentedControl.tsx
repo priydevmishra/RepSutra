@@ -7,7 +7,11 @@ export function SegmentedControl<T extends string>(p: {
   label: string;
 }) {
   return (
-    <div role="tablist" aria-label={p.label} className="flex rounded-[10px] bg-surface p-1">
+    <div
+      role="tablist"
+      aria-label={p.label}
+      className="flex gap-1 rounded-btn border border-line bg-surface p-1"
+    >
       {p.options.map((o) => (
         <button
           key={o.value}
@@ -16,8 +20,8 @@ export function SegmentedControl<T extends string>(p: {
           aria-selected={o.value === p.value}
           onClick={() => p.onChange(o.value)}
           className={cx(
-            'min-h-10 flex-1 rounded-[8px] px-2 text-caption font-semibold',
-            o.value === p.value ? 'bg-bg text-fg border border-line' : 'text-muted',
+            'min-h-10 flex-1 whitespace-nowrap rounded-inner px-1.5 text-caption font-semibold transition-colors duration-150',
+            o.value === p.value ? 'bg-card text-fg shadow-raised' : 'text-muted hover:text-fg',
           )}
         >
           {o.label}

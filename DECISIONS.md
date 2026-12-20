@@ -98,3 +98,40 @@ Choices made where the spec was silent or where a spec item had to change. Newes
 - `DELETE /me` deletes the auth user with the service role; every table cascades from `auth.users`. The app then clears its local database and storage and signs out. The confirm sheet has no artificial delay.
 - `public/privacy.html` is a plain privacy page for the store listing and Health Connect rationale.
 - Real Blender models and a fuller equipment catalog are asset work for the owner (pipeline in `assets-pipeline/`). The 3D exercise animation seam is `ExerciseDemo({ exerciseId, … })`, unchanged.
+
+## Visual refresh: 3D equipment and premium UI (owner request, 2026-12-19)
+
+- **Procedural equipment models.** No `.glb` files exist yet, so `features/equipment/machines.ts` builds all 26 seed items from three.js primitives at real scale (graphite clear-coat frames, brushed aluminium, chrome, steel plate stacks, rubber, upholstery with sheen, one accent on pins and knobs). The viewer prefers a real `model_url` when one is set and falls back to the procedural model if it fails, so the 3D button now shows on every card (spec §17.2 said hide it when `model_url` is null).
+- **Viewer motion.** `stage.ts` adds a small `RoomEnvironment` for reflections, one soft shadow key light, a rim light and a contact shadow. While the sheet is open the model turns slowly and its moving parts do a slow rep (arms, weight stack, sled, pedals, belt). It pauses while dragging and when the tab is hidden, and with `prefers-reduced-motion` it renders on demand only. This runs a frame loop only while the sheet is open; the spec's "frameloop demand" is kept for reduced motion. Still one live WebGL canvas.
+- **Thumbnails are bundled.** `public/equipment/<id>.webp` (480 px, transparent, each ≤ 30 KB, ~590 KB total) are rendered from the same models by `scripts/render-thumbs.mjs` (headless Chrome against `pnpm dev`, page `scripts/thumbs/`). They are not precached by the service worker and load lazily. A hosted `thumbnail_url` still wins. Re-render after changing a model.
+- **Size impact.** 3D chunk 165 → 177 KB gzip (≤ 220), entry 105 KB (unchanged, ≤ 120), CSS 4 → 6 KB (≤ 15).
+- **Design tokens refined** (deviation from §6.1 values, same rules): off-white/near-black page with a separate card surface, hairline translucent borders, soft elevation shadows on cards, buttons and the segmented control (§6.1 said no shadows except the sheet), frosted top bar, bottom nav and footers, radii 18/14/12, a 24/40 px section/big-number scale with tight tracking, an 11 px uppercase overline style, and an accent-tinted (not solid) selected chip. Still the system font stack (Segoe UI Variable first on Windows), no web fonts, one accent, status colours only for meaning, motion 150–200 ms transform/opacity only.
+
+## Today's session and 3D exercise demos (owner request, 2026-12-19)
+
+- **New Session tab** (`/session`, 5th bottom-nav item, also linked from the Today card). It lists today's plan exercises with the machine each one uses (equipment thumbnail + name, sets × reps); chips preview other workout days. Rest days say so and point to the chips or the plan.
+- **Demo sheet.** Tapping an exercise opens `ExerciseGuideSheet`: the animated 3D demo, then "How to do it" steps and "Watch out for" cues with an English / हिंदी toggle (remembered per device in `localStorage`). Steps and cues for all 52 seed exercises live client-side in `features/session/guide.ts`; custom exercises show their own instructions plus general safety cues (Hindi mode notes the steps are English-only).
+- **Procedural figure, not Blender assets.** `features/session/rig.ts` builds a stylised muscular mannequin from three.js primitives (lathe limbs with muscle bulges, V-taper torso shells, abs, delts) and poses it with two-bone IK: each key pose names hand-grip and ankle targets plus elbow/knee pole directions, so hands stay on bars and feet stay planted. `patterns.ts` has ~40 movement patterns (press, fly, hinge, squat, row, pull-up, curl, gait, cycling, rowing…) mapped from exercise ids, with a name-based guess for custom exercises and an idle stance as the last fallback. `props.ts` adds simple equipment (bench, barbell, dumbbells, cables and pulleys, pads, treadmill, bike, rower) that follows the hands and feet.
+- **Same seam.** `ExerciseDemo` still prefers `media_frames` when present; without frames it lazy-loads `HumanDemo3D` (falls back to the placeholder without WebGL). The workout player gets the demo too, non-interactive and capped at 30 fps. One WebGL canvas at a time; it stops drawing when the tab is hidden, and with reduced motion it starts paused (play button in the sheet).
+- **Chunks.** three.js now sits in a named shared `three-*.js` chunk used by both the equipment viewer and the demo (`manualChunks` on `stage.ts`). Size checks: viewer (three + viewer) 171 KB, demo (three + figure) 155 KB, both ≤ 220 KB; entry 89 KB; Session screen chunk 15 KB.
+
+## Realistic body and red "working muscles" in the 3D demos (owner request, 2026-12-20)
+
+- The demo figure is now a realistic human: `apps/web/public/models/human.glb` (507 KB, ~250 KB
+  gzip, fetched only when a demo opens). It is built offline by
+  `assets-pipeline/human/build_human.py` from MakeHuman's base mesh, targets, skeleton and
+  weights, which are **CC0** (no attribution needed). One smooth skinned mesh, 74 bones, no joint
+  seams; shoes are the convex hull of each foot; shorts, waistband, socks and shoes are drawn per
+  pixel in the shader from rest-pose heights, so their edges stay crisp.
+- The body's joints are fitted to the procedural rig (hips 0.92 m, rig limb lengths), so every
+  existing pose drives it unchanged. The procedural rig still solves each pose invisibly and keeps
+  the props working; `features/session/humanModel.ts` copies the result onto the body (IK from the
+  body's own shoulders/hips, spine/neck bends spread over its vertebrae, finger curl, palm roll)
+  and reports the body's real hands back to the props. Patterns can set `fist` and `palm`.
+- If the body file fails to load, the procedural mannequin is shown as before.
+- Working muscles: the GLB bakes 16 muscle regions (two strongest per vertex). `muscles.ts` maps
+  each seed exercise to main movers (deep red) and helpers (orange-red); custom exercises fall back
+  to their muscle words. The glow swells once per rep. The guide sheet lists them under "Where you
+  feel the strain" / "ज़ोर कहाँ पड़ता है".
+- The GLB is parsed directly (fixed layout, quantised attributes) instead of GLTFLoader, keeping
+  the demo chunk at ~17 KB gzip. It is not precached by the service worker.

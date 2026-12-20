@@ -17,3 +17,7 @@ apps/web/android/.gradle/
 apps/web/android/local.properties
 apps/web/android/app/src/main/assets/public/
 .DS_Store
+
+# Local-only: bundled JDK, local SQL setup scripts
+apps/api/oracleJdk-27/
+*.local.sql

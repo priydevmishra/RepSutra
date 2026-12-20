@@ -293,7 +293,7 @@ export function SleepCard({
         <input
           type="time"
           aria-label="Bedtime"
-          className="mb-4 h-12 w-full rounded-[10px] border border-line bg-bg px-3"
+          className="mb-4 h-12 w-full rounded-btn border border-line-strong bg-card px-3"
           value={bed}
           onChange={(e) => setBed(e.target.value)}
         />

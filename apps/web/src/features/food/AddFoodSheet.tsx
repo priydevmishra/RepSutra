@@ -21,7 +21,7 @@ const blank = (): FoodItem => ({
   carbs_g: 0,
   fat_g: 0,
 });
-const input = 'h-12 w-full min-w-0 rounded-[10px] border border-line bg-bg px-2 text-body';
+const input = 'h-12 w-full min-w-0 rounded-btn border border-line-strong bg-card px-2 text-body';
 
 /** Editable estimate rows. Totals are always recomputed by code. */
 export function ItemEditor({
@@ -37,7 +37,7 @@ export function ItemEditor({
   return (
     <ul className="flex flex-col gap-3">
       {items.map((it, i) => (
-        <li key={i} className="rounded-[12px] border border-line p-2">
+        <li key={i} className="rounded-card border border-line bg-card shadow-card p-2">
           <div className="mb-2 flex gap-2">
             <input
               aria-label="Food"

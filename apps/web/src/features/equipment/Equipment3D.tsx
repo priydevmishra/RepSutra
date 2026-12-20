@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Box3,
-  Color,
-  DirectionalLight,
-  HemisphereLight,
-  PerspectiveCamera,
-  Scene,
   Vector3,
   WebGLRenderer,
   type Material,
@@ -16,6 +11,8 @@ import {
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { buildMachine, CONTINUOUS } from './machines.ts';
+import { createStage, setupRenderer } from './stage.ts';
 
 function dispose(root: Object3D) {
   root.traverse((o) => {
@@ -34,9 +31,21 @@ function dispose(root: Object3D) {
 
 /**
  * The only WebGL canvas in the app. Plain three.js (no r3f) keeps this lazy chunk small.
- * Renders on demand: only when the model loads, the user drags, or the size changes.
+ * Shows the .glb when one exists, otherwise a procedural model of the machine. A slow
+ * turntable and a gentle "rep" of the moving parts run only while the sheet is open and the
+ * tab is visible; dragging pauses both. With reduced motion it renders on demand only.
  */
-export default function Equipment3D({ url, fallback }: { url: string; fallback: ReactNode }) {
+export default function Equipment3D({
+  id,
+  category,
+  url,
+  fallback,
+}: {
+  id: string;
+  category: string;
+  url?: string | null;
+  fallback: ReactNode;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
 
@@ -51,20 +60,34 @@ export default function Equipment3D({ url, fallback }: { url: string; fallback: 
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    setupRenderer(renderer);
     el.appendChild(renderer.domElement);
 
-    const scene = new Scene();
-    const camera = new PerspectiveCamera(40, 1, 0.01, 100);
-    scene.add(new HemisphereLight(new Color('#ffffff'), new Color('#8a8f96'), 1.6));
-    const sun = new DirectionalLight('#ffffff', 1.6);
-    sun.position.set(3, 5, 2);
-    scene.add(sun);
+    const stage = createStage(renderer);
+    const { scene, camera } = stage;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false;
-    controls.enableDamping = false;
+    controls.enableDamping = !reduced;
+    controls.dampingFactor = 0.08;
+    controls.autoRotate = !reduced;
+    controls.autoRotateSpeed = 0.9;
+    controls.maxPolarAngle = Math.PI * 0.49;
     const render = () => renderer.render(scene, camera);
-    controls.addEventListener('change', render);
+    if (reduced) controls.addEventListener('change', render);
+
+    let idleTimer = 0;
+    let interacting = false;
+    controls.addEventListener('start', () => {
+      interacting = true;
+      controls.autoRotate = false;
+      clearTimeout(idleTimer);
+    });
+    controls.addEventListener('end', () => {
+      interacting = false;
+      idleTimer = window.setTimeout(() => (controls.autoRotate = !reduced), 2500);
+    });
 
     const resize = () => {
       const w = el.clientWidth || 300;
@@ -80,49 +103,100 @@ export default function Equipment3D({ url, fallback }: { url: string; fallback: 
     ro.observe(el);
 
     let model: Object3D | null = null;
+    let rep: ((p: number) => void) | undefined;
     let cancelled = false;
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    loader.load(
-      url,
-      (gltf) => {
-        if (cancelled) return dispose(gltf.scene);
-        model = gltf.scene;
-        const box = new Box3().setFromObject(model);
-        const size = box.getSize(new Vector3()).length() || 1;
-        const center = box.getCenter(new Vector3());
-        model.position.sub(center);
-        scene.add(model);
-        camera.position.set(size * 0.75, size * 0.55, size * 0.75);
-        camera.near = size / 100;
-        camera.far = size * 10;
-        camera.updateProjectionMatrix();
-        controls.minDistance = size * 0.4;
-        controls.maxDistance = size * 3;
-        controls.target.set(0, 0, 0);
-        controls.update();
-        resize();
-        setState('ready');
-      },
-      undefined,
-      () => !cancelled && setState('failed'),
-    );
+    let raf = 0;
+    const continuous = CONTINUOUS.has(id);
+
+    const place = (o: Object3D) => {
+      model = o;
+      scene.add(o);
+      const { radius } = stage.frame(o);
+      const box = new Box3().setFromObject(o);
+      controls.target.set(0, box.getSize(new Vector3()).y * 0.45, 0);
+      controls.minDistance = radius * 1.2;
+      controls.maxDistance = radius * 5;
+      controls.update();
+      resize();
+      setState('ready');
+      if (!reduced) loop();
+    };
+
+    // One rep every ~3.6 s: ease out, short hold, ease back. Calm, never snappy.
+    const t0 = performance.now();
+    let paused = 0;
+    let pausedAt = 0;
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      if (document.hidden) return;
+      if (interacting) {
+        if (!pausedAt) pausedAt = performance.now();
+      } else if (pausedAt) {
+        paused += performance.now() - pausedAt;
+        pausedAt = 0;
+      }
+      const t = ((pausedAt || performance.now()) - t0 - paused) / 1000;
+      if (rep) {
+        if (continuous) rep(t / 2.4);
+        else {
+          const ph = (t % 3.6) / 3.6;
+          rep(
+            0.5 -
+              0.5 *
+                Math.cos(Math.min(1, Math.max(0, ph < 0.5 ? ph * 2.4 : (1 - ph) * 2.4)) * Math.PI),
+          );
+        }
+      }
+      controls.update();
+      render();
+    };
+
+    const procedural = () => {
+      const b = buildMachine(id, category);
+      rep = b.rep;
+      place(b.root);
+    };
+
+    if (url) {
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
+        url,
+        (gltf) => {
+          if (cancelled) return dispose(gltf.scene);
+          gltf.scene.traverse((o) => {
+            o.castShadow = true;
+            o.receiveShadow = true;
+          });
+          place(gltf.scene);
+        },
+        undefined,
+        () => !cancelled && procedural(),
+      );
+    } else {
+      procedural();
+    }
 
     return () => {
       cancelled = true;
+      cancelAnimationFrame(raf);
+      clearTimeout(idleTimer);
       ro.disconnect();
       controls.dispose();
       if (model) dispose(model);
+      stage.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
     };
-  }, [url]);
+  }, [id, category, url]);
 
   if (state === 'failed') return <>{fallback}</>;
   return (
     <div className="relative h-full w-full">
       {state === 'loading' && <div className="absolute inset-0">{fallback}</div>}
-      <div ref={host} className="h-full w-full touch-none" />
+      <div
+        ref={host}
+        className={`h-full w-full touch-none ${state === 'ready' ? 'fade-in' : 'opacity-0'}`}
+      />
     </div>
   );
 }

@@ -4,10 +4,10 @@ import { cx } from './cx.ts';
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent',
-  secondary: 'bg-surface text-fg border border-line',
+  primary: 'bg-accent text-on-accent shadow-accent',
+  secondary: 'bg-card text-fg border border-line-strong shadow-card',
   ghost: 'bg-transparent text-fg',
-  danger: 'bg-transparent text-critical border border-line',
+  danger: 'bg-card text-critical border border-line-strong',
 };
 
 export function Button({
@@ -21,10 +21,10 @@ export function Button({
       type="button"
       {...rest}
       className={cx(
-        'inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-4 text-body font-semibold',
-        'disabled:opacity-50 active:opacity-80',
+        'pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-btn px-5 text-body font-semibold tracking-[-0.005em]',
+        'disabled:pointer-events-none disabled:opacity-45',
         styles[variant],
-        full && 'w-full',
+        full && 'w-full min-h-[52px]',
         className,
       )}
     />

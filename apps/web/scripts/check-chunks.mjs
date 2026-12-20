@@ -1,4 +1,4 @@
-// Every lazy chunk (all JS except the entry and the 3D viewer) must be ≤ 50 KB gzip. size-limit
+// Every lazy chunk (all JS except the entry and the 3D chunks) must be ≤ 50 KB gzip. size-limit
 // sums globs, so this checks files one by one. Run after `vite build`.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,7 +8,7 @@ const dir = new URL('../dist/assets/', import.meta.url).pathname;
 const LIMIT = 50 * 1024;
 let failed = false;
 for (const f of readdirSync(dir)) {
-  if (!f.endsWith('.js') || /^(index|Equipment3D)-/.test(f)) continue;
+  if (!f.endsWith('.js') || /^(index|three|Equipment3D)-/.test(f)) continue;
   const size = gzipSync(readFileSync(join(dir, f))).length;
   if (size > LIMIT) {
     failed = true;

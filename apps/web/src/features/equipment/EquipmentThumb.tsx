@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Equipment } from '@repsutra/shared';
 import { assetUrl } from '../../lib/env.ts';
 
-/** Simple line pictograms per category until real renders exist. */
+/** Simple line pictograms per category, the last fallback if no render loads. */
 const PICTO: Record<Equipment['category'], string> = {
   machine: 'M14 50h36M18 50V18h8v32M26 26h16l4 10H30M42 18v8',
   free_weight: 'M12 32h40M16 22v20M48 22v20M8 26v12M56 26v12',
@@ -10,29 +10,43 @@ const PICTO: Record<Equipment['category'], string> = {
   cardio: 'M12 46h40M16 46l6-22h20l4 22M24 24l-2-8M44 34h6',
 };
 
+/**
+ * Studio render of the equipment. Uses the hosted thumbnail when one is set, otherwise the
+ * bundled render of the procedural model (public/equipment/<id>.webp, see
+ * scripts/render-thumbs.mjs), otherwise a pictogram.
+ */
 export function EquipmentThumb({
   item,
   className,
 }: {
-  item: Pick<Equipment, 'name' | 'category' | 'thumbnailUrl'>;
+  item: Pick<Equipment, 'id' | 'name' | 'category' | 'thumbnailUrl'>;
   className?: string;
 }) {
-  const [failed, setFailed] = useState(false);
-  if (item.thumbnailUrl && !failed) {
+  const sources = [
+    item.thumbnailUrl ? assetUrl(item.thumbnailUrl) : null,
+    `/equipment/${item.id}.webp`,
+  ].filter(Boolean) as string[];
+  const [idx, setIdx] = useState(0);
+  const src = sources[idx];
+  if (src) {
     return (
-      <img
-        src={assetUrl(item.thumbnailUrl)}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        onError={() => setFailed(true)}
-        className={`aspect-square w-full rounded-[8px] bg-surface object-contain ${className ?? ''}`}
-      />
+      <div
+        className={`stage aspect-square w-full overflow-hidden rounded-inner ${className ?? ''}`}
+      >
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setIdx((i) => i + 1)}
+          className="h-full w-full object-contain p-1"
+        />
+      </div>
     );
   }
   return (
     <div
-      className={`flex aspect-square w-full items-center justify-center rounded-[8px] bg-surface ${className ?? ''}`}
+      className={`stage flex aspect-square w-full items-center justify-center rounded-inner ${className ?? ''}`}
       aria-hidden
     >
       <svg

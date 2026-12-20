@@ -112,7 +112,7 @@ export function EquipmentScreen() {
           <label className="mb-4 block">
             <span className="mb-1 block text-caption text-muted">Gym name</span>
             <input
-              className="h-12 w-full rounded-[10px] border border-line bg-bg px-3"
+              className="h-12 w-full rounded-btn border border-line-strong bg-card px-3"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -124,7 +124,7 @@ export function EquipmentScreen() {
         <input
           aria-label="Gym name"
           placeholder="Gym name"
-          className="mb-4 h-12 w-full rounded-[10px] border border-line bg-bg px-3"
+          className="mb-4 h-12 w-full rounded-btn border border-line-strong bg-card px-3"
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
         />
